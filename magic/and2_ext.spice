@@ -1,0 +1,36 @@
+* NGSPICE file created from and2.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt and2 a b y vdd gnd
+M1000 y a_12_26# gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=1.296p ps=6.48u
+M1001 a_12_26# a vdd vdd pfet w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=1.944p ps=9.72u
+M1002 a_12_6# a gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0p ps=0u
+M1003 y a_12_26# vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0p ps=0u
+M1004 vdd b a_12_26# vdd pfet w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1005 a_12_26# b a_12_6# Gnd nfet w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0p ps=0u
+C0 a_12_26# a_12_6# 0.01fF
+C1 gnd b 0.05fF
+C2 b a_12_26# 0.13fF
+C3 gnd a_12_26# 0.03fF
+C4 vdd b 0.09fF
+C5 b a 0.02fF
+C6 gnd a 0.10fF
+C7 y a_12_26# 0.03fF
+C8 vdd a_12_26# 0.29fF
+C9 vdd y 0.06fF
+C10 vdd a 0.09fF
+C11 a_12_26# Gnd 0.22fF
+C12 gnd Gnd 0.30fF
+C13 y Gnd 0.02fF
+C14 b Gnd 0.17fF
+C15 a Gnd 0.17fF
+C16 vdd Gnd 0.07fF
+.ends
+

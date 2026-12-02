@@ -1,0 +1,56 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Note: No compatibility mode selected!
+
+
+Circuit: *======================================================================
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+clk                                          0
+d                                            0
+xdff.clkb                                  1.8
+xdff.mi                             4.6391e-09
+xdff.mo                                    1.8
+xdff.mfb                           1.09735e-08
+xdff.si                            5.49183e-08
+q                                          1.8
+xdff.sfb                            3.2946e-08
+qb                                 7.12264e-09
+vd#branch                             5.43e-12
+vclk#branch                                  0
+vdd#branch                         -8.3405e-11
+
+
+No. of Data Rows : 2571
+tcq_r               =  9.521268e-11 targ=  1.620213e-09 trig=  1.525000e-09
+tcq_f               =  -1.878000e-09 targ=  6.470002e-10 trig=  2.525000e-09
+q_at_1p0            =  -3.195868e-06
+q_at_2p0            =  1.800001e+00
+q_at_3p0            =  -3.195868e-06
+
+The file "dff_wave.eps" may be printed on a postscript printer.
+Note: Simulation executed from .control section 

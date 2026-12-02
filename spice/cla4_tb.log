@@ -1,0 +1,208 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosn
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Checking parameters for BSIM 3.2 model cmosp
+Warning: Pd = 0 is less than W.
+Warning: Ps = 0 is less than W.
+
+Note: No compatibility mode selected!
+
+
+Circuit: 4-bit cla : functional + critical-path (a=1111 b=0000, c0 0->1)
+
+Doing analysis at TEMP = 27.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                        1.8
+a0                                         1.8
+a1                                         1.8
+a2                                         1.8
+a3                                         1.8
+b0                                           0
+b1                                           0
+b2                                           0
+b3                                           0
+cin                                          0
+xcla.xp0.n1                                1.8
+xcla.xp0.xn1.n1                        1.41802
+xcla.xp0.n2                        1.86892e-08
+xcla.xp0.xn2.n1                    9.34458e-09
+xcla.xp0.n3                                1.8
+xcla.xp0.xn3.n1                    1.16534e-08
+xcla.p0                                    1.8
+xcla.xp0.xn4.n1                    1.16534e-08
+xcla.xp1.n1                                1.8
+xcla.xp1.xn1.n1                        1.41802
+xcla.xp1.n2                        1.86892e-08
+xcla.xp1.xn2.n1                    9.34458e-09
+xcla.xp1.n3                                1.8
+xcla.xp1.xn3.n1                    1.16534e-08
+xcla.p1                                    1.8
+xcla.xp1.xn4.n1                    1.16534e-08
+xcla.xp2.n1                                1.8
+xcla.xp2.xn1.n1                        1.41802
+xcla.xp2.n2                        1.86892e-08
+xcla.xp2.xn2.n1                    9.34458e-09
+xcla.xp2.n3                                1.8
+xcla.xp2.xn3.n1                    1.16534e-08
+xcla.p2                                    1.8
+xcla.xp2.xn4.n1                    1.16534e-08
+xcla.xp3.n1                                1.8
+xcla.xp3.xn1.n1                        1.41802
+xcla.xp3.n2                        1.86892e-08
+xcla.xp3.xn2.n1                    9.34458e-09
+xcla.xp3.n3                                1.8
+xcla.xp3.xn3.n1                    1.16534e-08
+xcla.p3                                    1.8
+xcla.xp3.xn4.n1                    1.16534e-08
+xcla.xg0.yb                                1.8
+xcla.xg0.xn.n1                         1.41802
+xcla.g0                            8.65395e-09
+xcla.xg1.yb                                1.8
+xcla.xg1.xn.n1                         1.41802
+xcla.g1                            8.65395e-09
+xcla.xg2.yb                                1.8
+xcla.xg2.xn.n1                         1.41802
+xcla.g2                            8.65395e-09
+xcla.xg3.yb                                1.8
+xcla.xg3.xn.n1                         1.41802
+xcla.g3                            8.65395e-09
+xcla.nt11                                  1.8
+xcla.nt12                                  1.8
+xcla.xc1b.n1                           1.41802
+xcla.c1                            1.86892e-08
+xcla.xc1y.n1                       9.34458e-09
+xcla.nt21                                  1.8
+xcla.nt22                                  1.8
+xcla.xc2b.n1                           1.41802
+xcla.nt23                                  1.8
+xcla.xc2c.n1                             1.416
+xcla.xc2c.n2                           1.39403
+xcla.c2                            2.88827e-08
+xcla.xc2y.n1                       1.92551e-08
+xcla.xc2y.n2                       9.62757e-09
+xcla.nt31                                  1.8
+xcla.nt32                                  1.8
+xcla.xc3b.n1                           1.41802
+xcla.nt33                                  1.8
+xcla.xc3c.n1                             1.416
+xcla.xc3c.n2                           1.39403
+xcla.nt34                                  1.8
+xcla.xc3d.n1                           1.41499
+xcla.xc3d.n2                           1.39257
+xcla.xc3d.n3                           1.38091
+xcla.c3                            3.92517e-08
+xcla.xc3y.n1                       2.94388e-08
+xcla.xc3y.n2                       1.96259e-08
+xcla.xc3y.n3                       9.81293e-09
+xcla.nt41                                  1.8
+xcla.nt42                                  1.8
+xcla.xc4b.n1                           1.41295
+xcla.nt43                                  1.8
+xcla.xc4c.n1                           1.40988
+xcla.xc4c.n2                           1.38929
+xcla.nt44                                  1.8
+xcla.xc4d.n1                           1.40739
+xcla.xc4d.n2                           1.38612
+xcla.xc4d.n3                           1.37547
+xcla.nt45                                  1.8
+xcla.xc4e.n1                           1.40584
+xcla.xc4e.n2                           1.38416
+xcla.xc4e.n3                           1.37305
+xcla.xc4e.n4                           1.36599
+cout                               6.14182e-08
+xcla.xc4y.n1                       4.91345e-08
+xcla.xc4y.n2                       3.68509e-08
+xcla.xc4y.n3                       2.45673e-08
+xcla.xc4y.n4                       1.22836e-08
+xcla.xs0.n1                                1.8
+xcla.xs0.xn1.n1                        1.41443
+xcla.xs0.n2                        2.15303e-08
+xcla.xs0.xn2.n1                    1.07652e-08
+xcla.xs0.n3                                1.8
+xcla.xs0.xn3.n1                    8.06591e-09
+s0                                         1.8
+xcla.xs0.xn4.n1                    8.06592e-09
+xcla.xs1.n1                                1.8
+xcla.xs1.xn1.n1                        1.41443
+xcla.xs1.n2                        2.15303e-08
+xcla.xs1.xn2.n1                    1.07652e-08
+xcla.xs1.n3                                1.8
+xcla.xs1.xn3.n1                    8.06592e-09
+s1                                         1.8
+xcla.xs1.xn4.n1                    8.06592e-09
+xcla.xs2.n1                                1.8
+xcla.xs2.xn1.n1                        1.41443
+xcla.xs2.n2                        2.15303e-08
+xcla.xs2.xn2.n1                    1.07652e-08
+xcla.xs2.n3                                1.8
+xcla.xs2.xn3.n1                    8.06592e-09
+s2                                         1.8
+xcla.xs2.xn4.n1                    8.06592e-09
+xcla.xs3.n1                                1.8
+xcla.xs3.xn1.n1                        1.41443
+xcla.xs3.n2                        2.15303e-08
+xcla.xs3.xn2.n1                    1.07652e-08
+xcla.xs3.n3                                1.8
+xcla.xs3.xn3.n1                    8.06592e-09
+s3                                         1.8
+xcla.xs3.xn4.n1                    8.06592e-09
+so0                                7.12264e-09
+so1                                7.12264e-09
+so2                                7.12264e-09
+so3                                7.12264e-09
+vcin#branch                                  0
+vb3#branch                                   0
+vb2#branch                                   0
+vb1#branch                                   0
+vb0#branch                                   0
+va3#branch                                   0
+va2#branch                                   0
+va1#branch                                   0
+va0#branch                                   0
+vdd#branch                        -9.76051e-10
+
+ Reference value :  1.43256e-09 Reference value :  3.09856e-09 Reference value :  4.57300e-09 Reference value :  5.88300e-09 Reference value :  7.51100e-09 Reference value :  9.22500e-09 Reference value :  1.09050e-08 Reference value :  1.24410e-08 Reference value :  1.39970e-08 Reference value :  1.55830e-08 Reference value :  1.71450e-08 Reference value :  1.87730e-08
+No. of Data Rows : 10020
+tpd_s0              =  1.620850e-10 targ=  4.187085e-09 trig=  4.025000e-09
+tpd_s1              =  2.605031e-10 targ=  4.285503e-09 trig=  4.025000e-09
+tpd_s2              =  2.948759e-10 targ=  4.319876e-09 trig=  4.025000e-09
+tpd_s3              =  3.422778e-10 targ=  4.367278e-09 trig=  4.025000e-09
+tpd_c4              =  2.197059e-10 targ=  4.244706e-09 trig=  4.025000e-09
+s3_before           =  1.800000e+00
+c4_before           =  6.141816e-08
+s3_after            =  2.916391e-08
+c4_after            =  1.799861e+00
+Note: Simulation executed from .control section 

@@ -1,0 +1,24 @@
+magic
+tech scmos
+timestamp 1796156789
+<< checkpaint >>
+rect -75 -39 1045 108
+rect -75 -231 1190 -39
+rect -75 -627 1045 -231
+use inv  inv_0
+timestamp 1794906761
+transform 1 0 1092 0 1 -150
+box -6 -14 31 44
+use and2  and2_0
+timestamp 1796154981
+transform 1 0 1000 0 1 -150
+box -6 -14 82 44
+use cla4_fp  cla4_fp_1
+timestamp 1796156700
+transform 1 0 0 0 1 -320
+box -8 -240 978 41
+use cla4_fp  cla4_fp_0
+timestamp 1796156700
+transform 1 0 0 0 1 0
+box -8 -240 978 41
+<< end >>

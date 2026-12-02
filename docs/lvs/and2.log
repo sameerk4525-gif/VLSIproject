@@ -1,0 +1,26 @@
+Flattening unmatched subcell nand2 in circuit and2 (2)(1 instance)
+Flattening unmatched subcell inv in circuit and2 (2)(1 instance)
+
+Subcircuit summary:
+Circuit 1: and2                            |Circuit 2: and2                            
+-------------------------------------------|-------------------------------------------
+nfet (3)                                   |CMOSN (3)                                  
+pfet (3)                                   |CMOSP (3)                                  
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 7                          |Number of nets: 7                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: and2                            |Circuit 2: and2                            
+-------------------------------------------|-------------------------------------------
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+b                                          |a **Mismatch**                             
+a                                          |b **Mismatch**                             
+y                                          |y                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes and2 and and2 are equivalent.
+Circuits match uniquely.

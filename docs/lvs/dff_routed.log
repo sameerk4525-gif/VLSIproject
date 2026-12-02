@@ -1,0 +1,210 @@
+Flattening unmatched subcell inv in circuit dff (1)(5 instances)
+Flattening unmatched subcell tg in circuit dff (1)(4 instances)
+Class dff_flat:  Merged 1 devices.
+
+Subcircuit summary:
+Circuit 1: dff_flat                        |Circuit 2: dff                             
+-------------------------------------------|-------------------------------------------
+nfet (8)                                   |CMOSN (9) **Mismatch**                     
+pfet (9)                                   |CMOSP (9)                                  
+Number of devices: 17 **Mismatch**         |Number of devices: 18 **Mismatch**         
+Number of nets: 14 **Mismatch**            |Number of nets: 11 **Mismatch**            
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: dff_flat                        |Circuit 2: dff                             
+
+---------------------------------------------------------------------------------------
+Net: q                                     |Net: gnd                                   
+  nfet/(drain|source) = 15                 |  CMOSN/(drain|source) = 5                 
+  pfet/(drain|source) = 12                 |  CMOSN/bulk = 9                           
+  nfet/gate = 2                            |                                           
+  pfet/gate = 2                            |                                           
+                                           |                                           
+Net: tg_1/ng                               |Net: clk                                   
+  nfet/gate = 1                            |  CMOSP/gate = 3                           
+                                           |  CMOSN/gate = 3                           
+                                           |                                           
+Net: tg_3/ng                               |Net: clkb                                  
+  nfet/gate = 1                            |  CMOSP/(drain|source) = 1                 
+                                           |  CMOSN/(drain|source) = 1                 
+                                           |  CMOSN/gate = 2                           
+                                           |  CMOSP/gate = 2                           
+                                           |                                           
+Net: tg_2/ng                               |Net: mi                                    
+  nfet/gate = 1                            |  CMOSN/(drain|source) = 2                 
+                                           |  CMOSP/(drain|source) = 2                 
+                                           |  CMOSP/gate = 1                           
+                                           |  CMOSN/gate = 1                           
+                                           |                                           
+Net: tg_2/pg                               |Net: mo                                    
+  pfet/gate = 1                            |  CMOSP/(drain|source) = 2                 
+                                           |  CMOSN/(drain|source) = 2                 
+                                           |  CMOSP/gate = 1                           
+                                           |  CMOSN/gate = 1                           
+                                           |                                           
+Net: tg_1/pg                               |Net: si                                    
+  pfet/gate = 1                            |  CMOSN/(drain|source) = 2                 
+                                           |  CMOSP/(drain|source) = 2                 
+                                           |  CMOSP/gate = 1                           
+                                           |  CMOSN/gate = 1                           
+                                           |                                           
+Net: tg_3/pg                               |Net: q                                     
+  pfet/gate = 1                            |  CMOSP/(drain|source) = 1                 
+                                           |  CMOSN/(drain|source) = 1                 
+                                           |  CMOSP/gate = 1                           
+                                           |  CMOSN/gate = 1                           
+                                           |                                           
+Net: tg_0/pg                               |(no matching net)                          
+  pfet/gate = 1                            |                                           
+                                           |                                           
+Net: Gnd                                   |(no matching net)                          
+  nfet/bulk = 8                            |                                           
+                                           |                                           
+Net: inv_3/a                               |(no matching net)                          
+  nfet/gate = 1                            |                                           
+  pfet/gate = 1                            |                                           
+                                           |                                           
+Net: inv_2/a                               |(no matching net)                          
+  nfet/gate = 1                            |                                           
+  pfet/gate = 1                            |                                           
+                                           |                                           
+Net: inv_1/a                               |(no matching net)                          
+  nfet/gate = 1                            |                                           
+  pfet/gate = 1                            |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+(no matching net)                          |Net: sfb                                   
+                                           |  CMOSP/(drain|source) = 2                 
+                                           |  CMOSN/(drain|source) = 2                 
+                                           |                                           
+(no matching net)                          |Net: mfb                                   
+                                           |  CMOSP/(drain|source) = 2                 
+                                           |  CMOSN/(drain|source) = 2                 
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: dff_flat                        |Circuit 2: dff                             
+
+---------------------------------------------------------------------------------------
+Instance: nfet1000                         |Instance: invclkb/CMOSNN                   
+  (drain,source) = (31,31)                 |  (drain,source) = (14,6)                  
+  gate = 1                                 |  gate = 6                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+Instance: nfet1001                         |Instance: invim1/CMOSNN                    
+  (drain,source) = (31,31)                 |  (drain,source) = (14,6)                  
+  gate = 2                                 |  gate = 6                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+Instance: nfet1004                         |Instance: tgs/CMOSNN                       
+  (drain,source) = (31,31)                 |  (drain,source) = (6,6)                   
+  gate = 2                                 |  gate = 6                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+Instance: nfet1005                         |Instance: invisq/CMOSNN                    
+  (drain,source) = (31,31)                 |  (drain,source) = (14,4)                  
+  gate = 1                                 |  gate = 6                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+Instance: nfet1007                         |Instance: invim2/CMOSNN                    
+  (drain,source) = (31,31)                 |  (drain,source) = (14,4)                  
+  gate = 31                                |  gate = 6                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+Instance: nfet1008                         |Instance: tgmf/CMOSNN                      
+  (drain,source) = (31,31)                 |  (drain,source) = (6,4)                   
+  gate = 1                                 |  gate = 6                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+Instance: nfet1010                         |Instance: invisfb/CMOSNN                   
+  (drain,source) = (31,31)                 |  (drain,source) = (14,4)                  
+  gate = 2                                 |  gate = 4                                 
+  bulk = 8                                 |  bulk = 14                                
+                                           |                                           
+(no matching instance)                     |Instance: tgsf/CMOSNN                      
+                                           |  (drain,source) = (6,4)                   
+                                           |  gate = 6                                 
+                                           |  bulk = 14                                
+                                           |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+Instance: pfet1002                         |Instance: invclkb/CMOSPP                   
+  (drain,source) = (31,14)                 |  (drain,source) = (14,6)                  
+  gate = 2                                 |  gate = 6                                 
+  bulk = 14                                |  bulk = 14                                
+                                           |                                           
+Instance: pfet1006                         |Instance: invim1/CMOSPP                    
+  (drain,source) = (31,14)                 |  (drain,source) = (14,6)                  
+  gate = 2                                 |  gate = 6                                 
+  bulk = 14                                |  bulk = 14                                
+                                           |                                           
+Instance: pfet1012                         |Instance: invisq/CMOSPP                    
+  (drain,source) = (31,14)                 |  (drain,source) = (14,4)                  
+  gate = 2                                 |  gate = 6                                 
+  bulk = 14                                |  bulk = 14                                
+                                           |                                           
+Instance: pfet1013                         |Instance: tgs/CMOSPP                       
+  (drain,source) = (31,14)                 |  (drain,source) = (6,6)                   
+  gate = 31                                |  gate = 6                                 
+  bulk = 14                                |  bulk = 14                                
+                                           |                                           
+Instance: pfet1003                         |Instance: tgm/CMOSPP                       
+  (drain,source) = (31,31)                 |  (drain,source) = (6,2)                   
+  gate = 1                                 |  gate = 6                                 
+  bulk = 14                                |  bulk = 14                                
+                                           |                                           
+Instance: pfet1009                         |(no matching instance)                     
+  (drain,source) = (31,31)                 |                                           
+  gate = 1                                 |                                           
+  bulk = 14                                |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet1015                         |(no matching instance)                     
+  (drain,source) = (31,31)                 |                                           
+  gate = 1                                 |                                           
+  bulk = 14                                |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet1017                         |(no matching instance)                     
+  (drain,source) = (31,31)                 |                                           
+  gate = 1                                 |                                           
+  bulk = 14                                |                                           
+                                           |                                           
+                                           |                                           
+Instance: pfet1016                         |(no matching instance)                     
+  (drain,source) = (14,2)                  |                                           
+  gate = 31                                |                                           
+  bulk = 14                                |                                           
+                                           |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+(no matching instance)                     |Instance: tgsf/CMOSPP                      
+                                           |  (drain,source) = (6,4)                   
+                                           |  gate = 6                                 
+                                           |  bulk = 14                                
+                                           |                                           
+                                           |                                           
+(no matching instance)                     |Instance: tgmf/CMOSPP                      
+                                           |  (drain,source) = (6,4)                   
+                                           |  gate = 6                                 
+                                           |  bulk = 14                                
+                                           |                                           
+---------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------
+(no matching instance)                     |Instance: invisfb/CMOSPP                   
+                                           |  (drain,source) = (14,4)                  
+                                           |  gate = 4                                 
+                                           |  bulk = 14                                
+                                           |                                           
+                                           |                                           
+(no matching instance)                     |Instance: invim2/CMOSPP                    
+                                           |  (drain,source) = (14,4)                  
+                                           |  gate = 6                                 
+                                           |  bulk = 14                                
+                                           |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Netlists do not match.

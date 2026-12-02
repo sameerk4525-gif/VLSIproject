@@ -1,0 +1,44 @@
+magic
+tech scmos
+timestamp 1796156789
+<< checkpaint >>
+rect -30 111 442 123
+rect -73 -81 442 111
+rect -30 -83 442 -81
+use tg  tg_3
+timestamp 1796154202
+transform 1 0 344 0 1 0
+box -6 -16 31 56
+use inv  inv_4
+timestamp 1794906761
+transform 1 0 301 0 1 0
+box -6 -14 31 44
+use inv  inv_3
+timestamp 1794906761
+transform 1 0 258 0 1 0
+box -6 -14 31 44
+use tg  tg_2
+timestamp 1796154202
+transform 1 0 215 0 1 0
+box -6 -16 31 56
+use tg  tg_1
+timestamp 1796154202
+transform 1 0 172 0 1 0
+box -6 -16 31 56
+use inv  inv_2
+timestamp 1794906761
+transform 1 0 129 0 1 0
+box -6 -14 31 44
+use inv  inv_1
+timestamp 1794906761
+transform 1 0 86 0 1 0
+box -6 -14 31 44
+use tg  tg_0
+timestamp 1796154202
+transform 1 0 43 0 1 0
+box -6 -16 31 56
+use inv  inv_0
+timestamp 1794906761
+transform 1 0 0 0 1 0
+box -6 -14 31 44
+<< end >>

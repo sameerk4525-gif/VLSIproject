@@ -1,0 +1,9 @@
+#-----------------------------------------------------------------------------
+# .magicrc  --  MAGIC startup for the VLSI Course Project (magic cells)
+# Loads the course technology file SCN6M_DEEP.09.tech27  (lambda = 0.09 um)
+# so that invout / nand2..nand5 render with correct layers, colours and DRC.
+#-----------------------------------------------------------------------------
+tech load SCN6M_DEEP.09.tech27
+snap lambda
+drc euclidean on
+puts "Course Project tech loaded : SCN6M_DEEP.09 (lambda = 0.09um, VDD = 1.8V)"

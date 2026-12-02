@@ -1,0 +1,22 @@
+* NGSPICE file created from tgr.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tgr in out ng pg vdd gnd
+M1000 out ng in Gnd nfet w=0.72u l=0.18u
++  ad=1.1664p pd=4.68u as=0.5184p ps=2.88u
+M1001 out pg in vdd pfet w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=1.0368p ps=4.32u
+C0 vdd in 0.06fF
+C1 vdd pg 0.11fF
+C2 out pg 0.04fF
+C3 ng gnd 0.05fF
+C4 vdd out 0.06fF
+C5 gnd Gnd 0.09fF
+C6 ng Gnd 0.15fF
+C7 out Gnd 0.02fF
+C8 in Gnd 0.02fF
+C9 pg Gnd 0.04fF
+C10 vdd Gnd 0.03fF
+.ends
+

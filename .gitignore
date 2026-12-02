@@ -1,0 +1,14 @@
+# Local tools and generated workspaces
+/2025.1/
+/xic/
+/.xinstall/
+/.venv/
+.Xil/
+__pycache__/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.sim/
+**/*.runs/.jobs/
+*.jou
+*.vvp

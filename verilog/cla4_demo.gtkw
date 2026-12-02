@@ -1,0 +1,18 @@
+[dumpfile] "cla4_demo.vcd"
+[timestart] 0
+[timestart] 0
+*-16.0 40000
+[sst_width] 210
+[signals_width] 180
+[pattern_trace] 1
+[pattern_trace] 0
+@28
+tb_cla4_demo.cin
+@22
+tb_cla4_demo.a[3:0]
+tb_cla4_demo.b[3:0]
+tb_cla4_demo.sum[3:0]
+@28
+tb_cla4_demo.cout
+[pattern_trace] 1
+[pattern_trace] 0

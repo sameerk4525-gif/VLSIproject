@@ -1,0 +1,60 @@
+VERSION 5.7 ;
+DIVIDERCHAR "/" ;
+BUSBITCHARS "[]" ;
+DESIGN dff ;
+UNITS DISTANCE MICRONS 1000 ;
+DIEAREA ( 450 450 ) ( 36450 12150 ) ;
+TRACKS X 450 DO 40 STEP 900 LAYER metal2 ;
+TRACKS Y 450 DO 13 STEP 900 LAYER metal3 ;
+COMPONENTS 9 ;
+   - inv_0 inv + PLACED ( 1260 2340 ) N ;
+   - tg_0 tg + PLACED ( 5130 2160 ) N ;
+   - inv_1 inv + PLACED ( 9000 2340 ) N ;
+   - inv_2 inv + PLACED ( 12870 2340 ) N ;
+   - tg_1 tg + PLACED ( 16740 2160 ) N ;
+   - tg_2 tg + PLACED ( 20610 2160 ) N ;
+   - inv_3 inv + PLACED ( 24480 2340 ) N ;
+   - inv_4 inv + PLACED ( 28350 2340 ) N ;
+   - tg_3 tg + PLACED ( 32220 2160 ) N ;
+END COMPONENTS
+PINS 3 ;
+   - clk + NET clk + DIRECTION INPUT + USE SIGNAL
+     + LAYER metal2 ( -135 -135 ) ( 135 135 ) + PLACED ( 2250 10350 ) N ;
+   - d + NET d + DIRECTION INPUT + USE SIGNAL
+     + LAYER metal2 ( -135 -135 ) ( 135 135 ) + PLACED ( 5850 10350 ) N ;
+   - q + NET q + DIRECTION OUTPUT + USE SIGNAL
+     + LAYER metal2 ( -135 -135 ) ( 135 135 ) + PLACED ( 27450 10350 ) N ;
+END PINS
+BLOCKAGES 1 ;
+   - LAYER metal1 RECT ( 450 450 ) ( 36450 12150 ) ;
+END BLOCKAGES
+NETS 9 ;
+   - clk
+     ( inv_0 a ) ( tg_0 pg ) ( tg_1 ng ) ( tg_2 ng ) ( tg_3 pg ) ( PIN clk )
+    ;
+   - clkb
+     ( inv_0 y ) ( tg_0 ng ) ( tg_1 pg ) ( tg_2 pg ) ( tg_3 ng )
+    ;
+   - d
+     ( tg_0 in ) ( PIN d )
+    ;
+   - mi
+     ( tg_0 out ) ( inv_1 a ) ( tg_1 out )
+    ;
+   - mo
+     ( inv_1 y ) ( inv_2 a ) ( tg_2 in )
+    ;
+   - mfb
+     ( inv_2 y ) ( tg_1 in )
+    ;
+   - si
+     ( tg_2 out ) ( inv_3 a ) ( tg_3 out )
+    ;
+   - q
+     ( inv_3 y ) ( inv_4 a ) ( PIN q )
+    ;
+   - sfb
+     ( inv_4 y ) ( tg_3 in )
+    ;
+END NETS
+END DESIGN

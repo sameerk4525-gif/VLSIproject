@@ -1,0 +1,246 @@
+magic
+tech scmos
+timestamp 1796156700
+<< checkpaint >>
+rect -73 -8 797 108
+rect -73 -115 1045 -8
+rect -75 -197 1045 -115
+rect -75 -255 797 -197
+rect -75 -307 269 -255
+use and2  and2_1
+timestamp 1796154981
+transform 1 0 88 0 1 -58
+box -6 -14 82 44
+use nand2  nand2_0
+timestamp 1794906859
+transform 1 0 0 0 1 0
+box -6 -14 40 41
+use nand2  nand2_1
+timestamp 1794906859
+transform 1 0 46 0 1 0
+box -6 -14 40 41
+use and2  and2_0
+timestamp 1796154981
+transform 1 0 0 0 1 -58
+box -6 -14 82 44
+use and2  and2_2
+timestamp 1796154981
+transform 1 0 176 0 1 -58
+box -6 -14 82 44
+use nand2  nand2_2
+timestamp 1794906859
+transform 1 0 92 0 1 0
+box -6 -14 40 41
+use nand2  nand2_3
+timestamp 1794906859
+transform 1 0 138 0 1 0
+box -6 -14 40 41
+use and2  and2_3
+timestamp 1796154981
+transform 1 0 264 0 1 -58
+box -6 -14 82 44
+use nand2  nand2_4
+timestamp 1794906859
+transform 1 0 184 0 1 0
+box -6 -14 40 41
+use nand2  nand2_5
+timestamp 1794906859
+transform 1 0 230 0 1 0
+box -6 -14 40 41
+use nand2  nand2_6
+timestamp 1794906859
+transform 1 0 276 0 1 0
+box -6 -14 40 41
+use nand2  nand2_7
+timestamp 1794906859
+transform 1 0 322 0 1 0
+box -6 -14 40 41
+use nand2  nand2_8
+timestamp 1794906859
+transform 1 0 368 0 1 0
+box -6 -14 40 41
+use nand2  nand2_9
+timestamp 1794906859
+transform 1 0 414 0 1 0
+box -6 -14 40 41
+use nand2  nand2_10
+timestamp 1794906859
+transform 1 0 460 0 1 0
+box -6 -14 40 41
+use nand2  nand2_11
+timestamp 1794906859
+transform 1 0 506 0 1 0
+box -6 -14 40 41
+use nand2  nand2_12
+timestamp 1794906859
+transform 1 0 552 0 1 0
+box -6 -14 40 41
+use nand2  nand2_13
+timestamp 1794906859
+transform 1 0 598 0 1 0
+box -6 -14 40 41
+use nand2  nand2_14
+timestamp 1794906859
+transform 1 0 644 0 1 0
+box -6 -14 40 41
+use nand2  nand2_15
+timestamp 1794906859
+transform 1 0 690 0 1 0
+box -6 -14 40 41
+use invout  invout_4
+timestamp 1794906860
+transform 1 0 168 0 1 -232
+box -8 -8 34 50
+use invout  invout_3
+timestamp 1794906860
+transform 1 0 126 0 1 -232
+box -8 -8 34 50
+use invout  invout_2
+timestamp 1794906860
+transform 1 0 84 0 1 -232
+box -8 -8 34 50
+use invout  invout_1
+timestamp 1794906860
+transform 1 0 42 0 1 -232
+box -8 -8 34 50
+use invout  invout_0
+timestamp 1794906860
+transform 1 0 0 0 1 -232
+box -8 -8 34 50
+use nand2  nand2_36
+timestamp 1794906859
+transform 1 0 690 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_35
+timestamp 1794906859
+transform 1 0 644 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_34
+timestamp 1794906859
+transform 1 0 598 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_33
+timestamp 1794906859
+transform 1 0 552 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_32
+timestamp 1794906859
+transform 1 0 506 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_31
+timestamp 1794906859
+transform 1 0 460 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_30
+timestamp 1794906859
+transform 1 0 414 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_29
+timestamp 1794906859
+transform 1 0 368 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_28
+timestamp 1794906859
+transform 1 0 322 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_27
+timestamp 1794906859
+transform 1 0 276 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_26
+timestamp 1794906859
+transform 1 0 230 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_25
+timestamp 1794906859
+transform 1 0 184 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_24
+timestamp 1794906859
+transform 1 0 138 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_23
+timestamp 1794906859
+transform 1 0 92 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_22
+timestamp 1794906859
+transform 1 0 46 0 1 -174
+box -6 -14 40 41
+use nand2  nand2_21
+timestamp 1794906859
+transform 1 0 0 0 1 -174
+box -6 -14 40 41
+use nand5  nand5_1
+timestamp 1794906860
+transform 1 0 902 0 1 -116
+box -6 -14 76 41
+use nand5  nand5_0
+timestamp 1794906860
+transform 1 0 820 0 1 -116
+box -6 -14 76 41
+use nand4  nand4_2
+timestamp 1794906859
+transform 1 0 750 0 1 -116
+box -6 -14 64 41
+use nand3  nand3_3
+timestamp 1794906859
+transform 1 0 692 0 1 -116
+box -6 -14 52 41
+use nand2  nand2_20
+timestamp 1794906859
+transform 1 0 646 0 1 -116
+box -6 -14 40 41
+use inv  inv_3
+timestamp 1794906761
+transform 1 0 609 0 1 -116
+box -6 -14 31 44
+use nand4  nand4_1
+timestamp 1794906859
+transform 1 0 539 0 1 -116
+box -6 -14 64 41
+use nand4  nand4_0
+timestamp 1794906859
+transform 1 0 469 0 1 -116
+box -6 -14 64 41
+use nand3  nand3_2
+timestamp 1794906859
+transform 1 0 411 0 1 -116
+box -6 -14 52 41
+use nand2  nand2_19
+timestamp 1794906859
+transform 1 0 365 0 1 -116
+box -6 -14 40 41
+use inv  inv_2
+timestamp 1794906761
+transform 1 0 328 0 1 -116
+box -6 -14 31 44
+use nand3  nand3_1
+timestamp 1794906859
+transform 1 0 270 0 1 -116
+box -6 -14 52 41
+use nand3  nand3_0
+timestamp 1794906859
+transform 1 0 212 0 1 -116
+box -6 -14 52 41
+use nand2  nand2_18
+timestamp 1794906859
+transform 1 0 166 0 1 -116
+box -6 -14 40 41
+use inv  inv_1
+timestamp 1794906761
+transform 1 0 129 0 1 -116
+box -6 -14 31 44
+use nand2  nand2_17
+timestamp 1794906859
+transform 1 0 83 0 1 -116
+box -6 -14 40 41
+use nand2  nand2_16
+timestamp 1794906859
+transform 1 0 37 0 1 -116
+box -6 -14 40 41
+use inv  inv_0
+timestamp 1794906761
+transform 1 0 0 0 1 -116
+box -6 -14 31 44
+<< end >>

@@ -1,0 +1,11 @@
+PASS  inv  (topology + properties match uniquely)
+PASS  invout  (topology + properties match uniquely)
+PASS  nand2  (topology + properties match uniquely)
+PASS  nand3  (topology + properties match uniquely)
+PASS  nand4  (topology + properties match uniquely)
+PASS  nand5  (topology + properties match uniquely)
+PASS  and2  (topology + properties match uniquely)
+PASS  tg  (topology + properties match uniquely)
+PASS  tgr  (topology + properties match uniquely)
+----
+LVS: 9 passed, 0 failed

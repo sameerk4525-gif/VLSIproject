@@ -1,0 +1,23 @@
+
+Subcircuit summary:
+Circuit 1: invout                          |Circuit 2: invout                          
+-------------------------------------------|-------------------------------------------
+pfet (1)                                   |CMOSP (1)                                  
+nfet (1)                                   |CMOSN (1)                                  
+Number of devices: 2                       |Number of devices: 2                       
+Number of nets: 4                          |Number of nets: 4                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: invout                          |Circuit 2: invout                          
+-------------------------------------------|-------------------------------------------
+y                                          |y                                          
+a                                          |a                                          
+vdd                                        |vdd                                        
+gnd                                        |gnd                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes invout and invout are equivalent.
+Circuits match uniquely.

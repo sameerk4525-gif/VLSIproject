@@ -1,0 +1,9 @@
+* NGSPICE file created from (UNNAMED).ext - technology: scmos
+
+.global Vdd Gnd 
+
+
+* Top level circuit (UNNAMED)
+
+.end
+

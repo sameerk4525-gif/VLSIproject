@@ -1,0 +1,13 @@
+[dumpfile] "simd8_demo.vcd"
+[timestart] 0
+[sst_width] 210
+[signals_width] 200
+@28
+tb_simd8_demo.simd_mode
+@22
+tb_simd8_demo.a[7:0]
+tb_simd8_demo.b[7:0]
+tb_simd8_demo.sum[7:0]
+@28
+tb_simd8_demo.cout_low
+tb_simd8_demo.cout_high

@@ -1,0 +1,8 @@
+timestamp 1796153693
+version 8.3
+tech scmos
+style TSMC0.18um(tsmc18)from:t11b
+scale 1000 1 9
+resistclasses 6700 7500 929000 929000 1 7700 7700 80 80 80 70 70 40
+use inv inv_1 1 0 -46 0 1 0
+use inv inv_0 1 0 0 0 1 0

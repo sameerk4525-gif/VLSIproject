@@ -1,0 +1,77 @@
+magic
+tech scmos
+timestamp 1796161663
+<< checkpaint >>
+rect -73 -47 111 111
+rect -71 -81 107 -47
+<< nwell >>
+rect -6 20 44 44
+<< ntransistor >>
+rect 8 6 10 14
+<< ptransistor >>
+rect 16 26 18 34
+<< ndiffusion >>
+rect 0 13 8 14
+rect 0 7 1 13
+rect 5 7 8 13
+rect 0 6 8 7
+rect 10 13 28 14
+rect 10 7 23 13
+rect 27 7 28 13
+rect 10 6 28 7
+<< pdiffusion >>
+rect 0 33 16 34
+rect 0 27 1 33
+rect 5 27 16 33
+rect 0 26 16 27
+rect 18 33 28 34
+rect 18 27 23 33
+rect 27 27 28 33
+rect 18 26 28 27
+<< ndcontact >>
+rect 1 7 5 13
+rect 23 7 27 13
+<< pdcontact >>
+rect 1 27 5 33
+rect 23 27 27 33
+<< psubstratepcontact >>
+rect 30 -14 34 -10
+<< nsubstratencontact >>
+rect 34 37 38 41
+<< polysilicon >>
+rect 16 34 18 37
+rect 16 23 18 26
+rect 14 22 20 23
+rect 14 18 15 22
+rect 19 18 20 22
+rect 14 17 20 18
+rect 8 14 10 17
+rect 8 -2 10 6
+rect 6 -3 12 -2
+rect 6 -7 7 -3
+rect 11 -7 12 -3
+rect 6 -8 12 -7
+<< polycontact >>
+rect 15 18 19 22
+rect 7 -7 11 -3
+<< metal1 >>
+rect -6 37 34 41
+rect 38 37 44 41
+rect 1 13 5 27
+rect 23 13 27 27
+rect -4 -14 30 -10
+rect 34 -14 40 -10
+<< labels >>
+rlabel ndcontact 2 8 3 9 1 in
+port 1 n default input
+rlabel ndcontact 24 8 25 9 1 out
+port 2 n default output
+rlabel polycontact 8 -6 9 -5 1 ng
+port 3 n default input
+rlabel polycontact 16 19 17 20 1 pg
+port 4 n default input
+rlabel metal1 -5 38 -4 39 3 vdd
+port 5 e default bidirectional
+rlabel metal1 -3 -13 -2 -12 2 gnd
+port 6 ne default bidirectional
+<< end >>

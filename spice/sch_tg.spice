@@ -1,0 +1,5 @@
+* transmission-gate schematic for LVS
+.subckt tg in out ng pg vdd gnd
+MN in ng out gnd CMOSN W=0.72u L=0.18u
+MP in pg out vdd CMOSP W=0.72u L=0.18u
+.ends

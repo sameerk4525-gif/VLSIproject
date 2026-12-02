@@ -1,0 +1,9 @@
+* NGSPICE file created from dff_flat.ext - technology: scmos
+
+.global Vdd Gnd 
+
+
+* Top level circuit dff_flat
+
+.end
+
