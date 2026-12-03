@@ -1,0 +1,125 @@
+Part III.2 - Boolean Board lab guide
+====================================
+
+Files
+  top_cla4.bit   4-bit CLA (cla4_reg) on the board
+  top_simd.bit   SIMD 8-bit adder (simd_adder8_reg) on the board
+  Rebuild:  make bit     (from part3_verilog/)
+
+Board: RealDigital Boolean Board, xc7s50csga324-1, 100 MHz clock on F14.
+All I/O is LVCMOS33.
+
+
+1. Programming the board
+------------------------
+ 1. Jumper J15 = USB, plug the micro-USB cable into the PROG UART port, power on.
+ 2. Open Vivado -> Flow Navigator -> Open Hardware Manager.
+ 3. Open Target -> Auto Connect. xc7s50_0 should appear in the Hardware window.
+ 4. Right-click xc7s50_0 -> Program Device. Bitstream file = vivado/out_board/top_cla4.bit
+    (or top_simd.bit). Leave the debug probes file empty. Click Program.
+ 5. The DONE LED lights. Program the other .bit the same way when you switch tests.
+ (The bitstream is loaded into the FPGA only; it is lost on power-off.)
+
+
+2. Oscilloscope connection (PmodA header)
+-----------------------------------------
+ PmodA, looking at the board as in the course slide (pin 1 on the right, top row):
+
+   top row    : pin1 B13 | pin2 A13 | pin3 B14 | pin4 A14 | pin5 GND | pin6 3V3
+   bottom row : pin7 E12 | pin8 D12 | pin9 C13 | pin10 C14| pin11 GND| pin12 3V3
+
+ Clip the probe ground to pin 5 or pin 11 (GND). Never touch pin 6 / pin 12 (3.3 V).
+ Use 10x probes, DC coupling, ~1 V/div. Logic high is ~3.3 V.
+
+                 top_cla4             top_simd
+   pin1  (B13)   cin (stimulus)       cin (stimulus)
+   pin2  (A13)   S3                   S7
+   pin3  (B14)   C4 (cout)            cout
+   pin4  (A14)   1 MHz divided clock  1 MHz divided clock
+   pin7  (E12)   S0                   S3
+   pin8  (D12)   1 Hz divided clock   cout_lo
+   pin9  (C13)   0                    simd_mode
+   pin10 (C14)   0                    1 Hz divided clock
+
+ The divided clocks run all the time, so pin4 is a good first check that the
+ scope and probes are fine (1 MHz square wave, 1 us period).
+
+
+3. top_cla4 tests
+-----------------
+ Inputs  : a = SW3..SW0, b = SW7..SW4 (set by hand)
+           cin is NOT a switch: it is a square wave made from the board clock
+           SW14 down = cin at 1 Hz (read on LEDs), SW14 up = cin at 1 MHz (scope)
+ Outputs : sum = LED3..LED0, cout = LED4, LED8 = cin, LED14 = fast (1 MHz)
+ SW8 and SW15 are not used.
+
+ Test A - LEDs, cin at 1 Hz (SW14 down)
+   Set a and b on the switches. LED8 blinks once a second; while LED8 is off
+   the LEDs show a+b, while it is on they show a+b+1.
+     a=0011 b=0100  -> 0111 / 1000, cout 0
+     a=1001 b=0110  -> 1111 / 0000, cout 0 / 1
+   Worst case (critical path): a=1111 (SW3..0 up), b=0000
+     LED3..0 alternate 1111 / 0000 and LED4 follows LED8.
+
+ Test B - scope, cin at 1 MHz (SW14 up)
+   Keep a=1111 b=0000.
+   CH1 -> pin1 (cin), CH2 -> pin3 (C4), then move CH2 to pin2 (S3).
+   Trigger on CH1 rising edge, 100-200 ns/div.
+   Expected:
+     C4 = copy of cin, S3 = inverted cin, both 1 MHz, 50% duty.
+     Output edges come ~20 ns (two 100 MHz clock edges) after the cin edge,
+     plus a few ns of output-buffer/probe skew.
+   Other a,b can be put on the scope too, e.g. a=0111 b=0000: S3 stays high,
+   C4 stays low (pin7 = S0 still toggles).
+   Note: the adder sits between flip-flops, so the scope shows the register
+   latency (2 clocks), not the gate delay of the CLA. The carry path delay
+   inside the FPGA is in vivado/out_board/top_cla4_timing.rpt.
+
+
+4. top_simd tests
+-----------------
+ Inputs  : a = SW7..SW0, b = SW15..SW8 (set by hand)
+           cin is a square wave made from the board clock (not a button)
+           BTN1 = toggle simd_mode   (LED15 on = SIMD, two 4-bit adds)
+           BTN3 = toggle cin speed   (LED13 off = 1 Hz, on = 1 MHz)
+ Outputs : sum = LED7..LED0, cout = LED8, cout_lo = LED9, LED10 = cin
+ After programming: 8-bit mode, cin at 1 Hz. BTN0 and BTN2 are not used.
+
+ Test D - 8-bit mode, LEDs (LED15 off, LED13 off)
+   Results alternate with LED10 (cin 0 / 1):
+     a=0x0F b=0x01  -> 0x10 / 0x11, cout 0, cout_lo 1
+     a=0xFF b=0x01  -> 0x00 / 0x01, cout 1
+     a=0xFF b=0x00  -> 0xFF / 0x00, cout 0 / 1 (worst case, LED8 follows LED10)
+
+ Test E - SIMD mode, LEDs (press BTN1, LED15 on)
+   cin goes into the low lane only; the high lane always has carry-in 0.
+     a=0x0F b=0x01  -> 0x00 / 0x01, cout_lo 1, cout 0
+                       (low lane F+1 overflows, carry does NOT enter high lane)
+     a=0xFF b=0x00  -> 0xFF / 0xF0, cout_lo 0 / 1, cout 0
+     a=0x35 b=0x42  -> 0x77 / 0x78 (3+4 and 5+2(+cin))
+
+ Test F - scope, 8-bit mode (BTN3 -> LED13 on, LED15 off)
+   a=0xFF b=0x00 on the switches, cin = 1 MHz.
+   CH1 -> pin1 (cin), CH2 -> pin2 (S7), then pin3 (cout).
+     S7   = inverted cin   (carry ripples through all 8 bits)
+     cout = copy of cin
+     cout_lo (pin8) = copy of cin, S3 (pin7) = inverted cin
+
+ Test G - scope, SIMD mode (press BTN1, LED15 on, LED13 still on)
+   Same switches and stimulus, CH1 -> pin1, CH2 -> pin2 (S7), then pin3 (cout).
+     S7   = stays HIGH (flat line at 3.3 V)
+     cout = stays LOW  (flat line at 0 V)
+     S3 (pin7) = inverted cin, cout_lo (pin8) = copy of cin
+   This shows the carry is blocked at the lane boundary. pin9 shows simd_mode
+   (high).
+
+ As in Test B, the output edges lag cin by ~20 ns (2 register stages).
+
+
+5. Troubleshooting
+------------------
+ - No signal on any pin: check probe ground on pin 5/11, check pin4 for 1 MHz.
+ - Output flat at 1 MHz on the scope: check the switches are a=all 1, b=all 0.
+ - Buttons: give one clean press; the toggle is debounced (~10 ms sampling).
+ - Ringing on edges at 1 MHz is normal with long ground leads; use the short
+   ground spring if available.
