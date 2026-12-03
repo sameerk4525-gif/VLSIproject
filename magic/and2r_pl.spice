@@ -1,0 +1,27 @@
+* NGSPICE file created from and2r.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt inv a y vdd gnd
+M1000 y a vdd vdd CMOSP w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.648p ps=3.24u
+M1001 y a gnd Gnd CMOSN w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.648p ps=3.24u
+.ends
+
+.subckt nand2 a b y vdd gnd
+M1000 y a vdd vdd CMOSP w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=1.296p ps=6.48u
+M1001 a_12_6# a gnd Gnd CMOSN w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0.648p ps=3.24u
+M1002 vdd b y vdd CMOSP w=0.72u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1003 y b a_12_6# Gnd CMOSN w=0.72u l=0.18u
++  ad=0.648p pd=3.24u as=0p ps=0u
+.ends
+
+.subckt and2r a b y vdd gnd
+Xxi xn/y y vdd gnd inv
+Xxn a b xn/y vdd gnd nand2
+.ends
+

@@ -1,6 +1,6 @@
 magic
 tech scmos
-timestamp 1796157370
+timestamp 1796286166
 << checkpaint >>
 rect -73 -47 107 108
 rect -71 -81 105 -47
@@ -42,6 +42,10 @@ rect 29 7 33 13
 rect 1 27 5 33
 rect 15 27 19 33
 rect 29 27 33 33
+<< psubstratepcontact >>
+rect 34 -14 38 -10
+<< nsubstratencontact >>
+rect 34 36 38 40
 << polysilicon >>
 rect 10 34 12 37
 rect 22 34 24 37
@@ -61,12 +65,25 @@ rect 20 -8 26 -7
 rect 9 -7 13 -3
 rect 21 -7 25 -3
 << metal1 >>
-rect -6 37 40 41
+rect -6 40 40 41
+rect -6 37 34 40
 rect 1 33 5 37
 rect 29 33 33 37
+rect 38 37 40 40
 rect 15 18 19 27
 rect 15 14 33 18
 rect 29 13 33 14
 rect 1 -10 5 7
-rect -4 -14 38 -10
+rect -4 -14 34 -10
+<< labels >>
+rlabel polycontact 10 -6 11 -5 1 a
+port 1 n
+rlabel polycontact 22 -6 23 -5 1 b
+port 2 n
+rlabel ndcontact 30 9 31 10 1 y
+port 3 n
+rlabel metal1 -5 38 -4 39 4 vdd
+port 4 se
+rlabel metal1 -3 -13 -2 -12 2 gnd
+port 5 ne
 << end >>

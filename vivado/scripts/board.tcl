@@ -5,12 +5,13 @@ set out  vivado/out_board
 file mkdir $out
 
 if {$top eq "top_cla4"} {
-    read_verilog {rtl/cla4.v rtl/cla4_reg.v board/sq_div.v board/top_cla4.v}
-    read_xdc vivado/board_cla4.xdc
+    read_verilog {verilog/cla4.v verilog/cla4_reg.v \
+                  vivado/board_top/sq_div.v vivado/board_top/top_cla4.v}
+    read_xdc vivado/constraints/board_cla4.xdc
 } else {
-    read_verilog {rtl/cla4.v rtl/carry_gate.v rtl/simd_adder8.v rtl/simd_adder8_reg.v \
-                  board/sq_div.v board/btn_toggle.v board/top_simd.v}
-    read_xdc vivado/board_simd.xdc
+    read_verilog {verilog/cla4.v verilog/carry_gate.v verilog/simd_adder8.v verilog/simd_adder8_reg.v \
+                  vivado/board_top/sq_div.v vivado/board_top/btn_toggle.v vivado/board_top/top_simd.v}
+    read_xdc vivado/constraints/board_simd.xdc
 }
 
 synth_design -top $top -part $part

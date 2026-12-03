@@ -8,7 +8,8 @@
 ## Repository layout
 ```
 report/     Final report (PDF + LaTeX source + figures)
-verilog/    RTL (cla4, cla4_gate, simd_adder8) + testbenches + synth.tcl
+verilog/    RTL (cla4, cla4_gate, cla4_reg, simd_adder8, simd_adder8_reg,
+            carry_gate) + testbenches + synth.tcl
 ngspice/    SPICE, organised by type
             models/    — TSMC 180 nm device model
             subckts/   — library building blocks (stdcells, stdcells_pl, cla4_core, simd8_core)
@@ -43,10 +44,15 @@ vivado/     Boolean-board FPGA flow (Part III.2)
 
 ## Reproduce
 ```bash
-# Verilog
-cd verilog && iverilog -o tb tb_cla4.v cla4.v && vvp tb
+# Verilog (behavioural + gate-level, exhaustive self-check)
+cd verilog && iverilog -o tb tb_cla4.v cla4.v cla4_gate.v && vvp tb
+cd verilog && iverilog -o tbs tb_simd8.v simd_adder8.v cla4.v && vvp tbs
 # SPICE
-cd ngspice/sims && ngspice cla4_critpath.sp
+cd ngspice/sims && ngspice -b cla4_critpath.sp
+# DFF setup/hold sweep (native ngspice control-loop)
+cd ngspice/sims && ngspice -b dff_setup_tmpl.sp   # -> ../plots/dff_setup.dat
+# Undervolting sweep (ngspice driven per-voltage by a shell loop)
+cd ngspice && bash scripts/undervolt_sweep.sh     # -> plots/cla4_undervolt.dat
 # Magic (needs display)
 cd magic && magic -d XR -T SCN6M_DEEP.09.tech27 nand2.mag
 ```

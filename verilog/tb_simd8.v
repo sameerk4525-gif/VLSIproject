@@ -4,7 +4,8 @@
 //   mode 0 (8-bit)      : {cout_high,sum} == a + b + cin0
 //   mode 1 (dual 4-bit) : sum[3:0],cout_low  == a[3:0]+b[3:0]+cin0
 //                         sum[7:4],cout_high == a[7:4]+b[7:4]+0
-// Uses directed corner vectors + randomised vectors.
+// Directed corner vectors followed by an EXHAUSTIVE sweep of all 262144
+// (a,b,cin0,simd_mode) combinations (self-checking, 0 errors).
 //======================================================================
 `timescale 1ns/1ps
 module tb_simd8;
@@ -15,6 +16,7 @@ module tb_simd8;
 
     integer errors = 0;
     integer i;
+    integer ia, ib, ic, im;   // exhaustive-sweep indices
 
     // golden references
     reg [8:0] g8;           // 8-bit mode result
@@ -61,14 +63,18 @@ module tb_simd8;
         a=8'hAA; b=8'h55; cin0=0; check;
         a=8'h7F; b=8'h01; cin0=0; check;
 
-        // ---- Randomised ----
-        for (i = 0; i < 400; i = i + 1) begin
-            a = $random; b = $random; cin0 = $random; simd_mode = $random;
-            check;
-        end
+        // ---- EXHAUSTIVE : every (a,b,cin0,simd_mode) = 256*256*2*2 = 262144 vectors ----
+        for (im = 0; im <= 1; im = im + 1)
+          for (ic = 0; ic <= 1; ic = ic + 1)
+            for (ia = 0; ia <= 255; ia = ia + 1)
+              for (ib = 0; ib <= 255; ib = ib + 1) begin
+                  simd_mode = im[0]; cin0 = ic[0];
+                  a = ia[7:0];       b = ib[7:0];
+                  check;
+              end
 
         if (errors == 0)
-            $display("PASS: simd_adder8 verified in both modes (%0d directed + 400 random).", 7);
+            $display("PASS: simd_adder8 verified EXHAUSTIVELY in both modes (262144 vectors, 0 errors).");
         else
             $display("FAIL: %0d mismatches.", errors);
         $finish;

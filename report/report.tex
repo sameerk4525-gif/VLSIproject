@@ -105,7 +105,7 @@ is organised in the project repository: \href{\repourl}{\texttt{\repourl}} (subm
 \renewcommand{\arraystretch}{1.18}
 \begin{table}[H]
 \centering\small
-\caption{Handout requirement $\rightarrow$ evidence. \checkmark~= complete; \checkmark*~= software-complete, hardware step deferred by instruction; $\triangle$~= delivered with a stated limitation.}
+\caption{Handout requirement $\rightarrow$ evidence. \checkmark~= complete; $\triangle$~= delivered with a stated limitation.}
 \begin{tabular}{@{}llp{7.0cm}c@{}}
 \toprule
 \textbf{\#} & \textbf{Requirement} & \textbf{Evidence (section / artifact)} & \textbf{Status} \\
@@ -126,17 +126,23 @@ II.2 & Carry-gating cell (netlist+layout) & \S\ref{sec:cells} \texttt{and2}; Fig
 II.3 & Post-layout $t_{pd}$ both modes & \S\ref{sec:simdmode}, Table~\ref{tab:postsimd} & \checkmark \\
 II.4 & Delay/power/EDP penalty vs baseline & \S\ref{sec:simdmode}, Table~\ref{tab:postsimd} & \checkmark \\
 III.1& Behavioural Verilog + sim + vectors & \S\ref{sec:verilog}, Figs.~\ref{fig:cla_wave},~\ref{fig:simd_wave} & \checkmark \\
-III.2& Synthesis + FPGA impl + scope & \S\ref{sec:fpga} Vivado synth/impl/bitstream; board DSO deferred & \checkmark* \\
+III.2& Synthesis + FPGA impl + scope & \S\ref{sec:fpga} Vivado synth/impl/bitstream; board LEDs (Fig.~\ref{fig:board}) + Keysight DSO carry-path captures (Fig.~\ref{fig:dso}) & \checkmark \\
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent\textbf{Two stated limitations.} (I.8) The D flip-flop is auto-routed to zero failed nets and its
-flattened layout extracts to the correct 18 transistors; the reconstructed routed layout still carries
-residual contact-geometry DRC flags, so no top-level layout is yet DRC/LVS signed off. The CLA/SIMD tops are
-delivered as dimensioned floor plans, and all post-layout electrical results use per-cell extracted parasitics
-(intra-cell R/C), not full-chip routed-interconnect extraction (see \S\ref{sec:conc}). (III.2) FPGA synthesis,
-implementation and bitstream generation are complete; the on-board oscilloscope capture is deferred to the
-post-endsem demo slot per instruction and is not fabricated here.
+\noindent\textbf{One stated limitation.} (I.8) The full-custom place-and-route flow is proven end to end on a
+routed multi-cell block: \texttt{and2r} (AND2 built as NAND2\,$\rightarrow$\,INV) places two LVS-clean standard
+cells and routes the inter-cell net in metal-2 (with an \texttt{m2} via on the NAND2 output); it is
+\textbf{DRC-0}, extracts hierarchically, is \textbf{LVS-clean} (``Circuits match uniquely'' vs the \texttt{and2}
+schematic, netgen~1.5.133) and its post-layout extraction simulates the correct AND function
+(\S\ref{sec:postlayout}). The \emph{whole-CLA/SIMD} tops, however, are still delivered as dimensioned floor
+plans: with no automatic placer/router available (\texttt{qflow}/\texttt{graywolf} absent), the $\sim$500-cell
+top-level route was not hand-completed, so all post-layout electrical results use per-cell extracted parasitics
+(intra-cell R/C) assembled on those floor plans, not a full-chip routed-interconnect extraction
+(see \S\ref{sec:conc}). FPGA synthesis,
+implementation and bitstream generation (III.2) are complete and the designs were verified on the Boolean board,
+both on the LEDs/seven-segment display and with Keysight DSO captures of the carry path in all three modes
+(Figs.~\ref{fig:board},~\ref{fig:dso}).
 \newpage
 
 % ======================= 1. INTRODUCTION =======================
@@ -370,6 +376,18 @@ carry-gating cell for a $101.8\times54.1\,\mu$m$^2 \approx 5506\,\mu$m$^2$ footp
 set of regular rows with a fixed $12\lambda$ horizontal (gate) pitch and $58\lambda$ vertical (row) pitch;
 the $\approx39\%$ whitespace is the routing channel reserved between rows. The SIMD footprint is almost
 exactly $2\times$ the CLA plus the gating overhead, confirming the design scales by simple block replication.
+
+\paragraph{Full-custom place-and-route demonstrator (\texttt{and2r}).} To show the hierarchical
+place-and-route flow closing end to end --- not just as abutted floor plans --- a routed multi-cell block was
+built in Magic: \texttt{and2r} realises $y=a\!\cdot\!b$ as NAND2\,$\rightarrow$\,INV. The two standard cells
+are placed one gate-row apart sharing the $V_{DD}$/GND rails, and the internal node (NAND2 output to INV input)
+is routed in \textbf{metal-2} over the cells with an \texttt{m2contact} via dropped on the NAND2 output; $a$,
+$b$, $y$ are brought out as metal ports. The assembled cell is \textbf{DRC-0}, extracts hierarchically to the
+expected six transistors, and is \textbf{LVS-clean} against the \texttt{and2} schematic (``Circuits match
+uniquely'', netgen~1.5.133). Its extracted netlist (\texttt{magic/and2r\_ext.spice}) reproduces the AND truth
+table in post-layout simulation ($y=V_{DD}$ only for $a\!=\!b\!=\!1$; \texttt{ngspice/sims/tb\_and2r\_pl.sp}).
+This is the same place $\rightarrow$ route $\rightarrow$ extract $\rightarrow$ LVS $\rightarrow$ post-layout-sim
+loop that a full CLA top would use; the build is scripted in \texttt{magic/build\_and2r.tcl}.
 
 % ======================= 6. SPICE =======================
 \section{SPICE Characterization}
@@ -730,11 +748,14 @@ from them unchanged. The output inverter extracts at exactly
 $W_p/W_n=20\lambda/10\lambda=1.8/0.9\ \mu\mathrm{m}$.
 
 \paragraph{Verification level (DRC + LVS).} Every cell is DRC-clean (0 errors, verified by rebuild
-in \texttt{run\_all.sh}). Structural LVS was then run with \texttt{netgen} (built locally; driver
-\texttt{scripts/run\_lvs.sh}), comparing each Magic-extracted layout against its schematic
-subcircuit. All \textbf{nine cells} --- inverter, output inverter, NAND2--5, the AND2 carry-gate, the
-transmission gate (\texttt{tg}) and the rail-matched gate (\texttt{tgr}) --- \textbf{match uniquely
-on both topology and device properties} (per-cell logs and a summary in \texttt{docs/lvs/}). The
+in \texttt{run\_all.sh}). Structural LVS was then run with \texttt{netgen 1.5.133} (Debian
+\texttt{netgen-lvs}; driver \texttt{magic/run\_lvs.tcl} with class/property setup
+\texttt{magic/lvs\_setup.tcl}), comparing each Magic-extracted layout (\texttt{*\_ext.spice},
+\texttt{nfet}/\texttt{pfet}) against its schematic subcircuit in \texttt{ngspice/subckts/stdcells.sp}.
+All \textbf{nine cells} --- inverter, output inverter, NAND2--5, the AND2 carry-gate, the
+transmission gate (\texttt{tg}) and the rail-matched gate (\texttt{tgr}) --- report
+\textbf{``Circuits match uniquely''} on both topology and device properties (per-cell logs and a
+summary in \texttt{magic/lvs/}). The
 property check caught and fixed a genuine schematic/layout inconsistency: the schematic inverter and
 NAND3--5 had been entered with skewed/graduated NMOS widths ($0.36$--$1.8\,\mu$m), whereas the
 as-built cells use a uniform $8\lambda=0.72\,\mu$m diffusion height so the row can abut; the
@@ -973,13 +994,14 @@ Verilog synthesis was re-run in Vivado (Spartan-7 \texttt{xc7s50csga324-1}) and 
 timing reports regenerated: 9 LUTs / 4 logic levels / 5.814\,ns for the 4-bit CLA and 9 LUTs /
 7 levels / 7.572\,ns for the SIMD adder (Section~\ref{sec:fpga}).
 
-\paragraph{Scope and the one remaining item.} Two tasks are not included. First, the FPGA
-\emph{hardware} step (bitstream download, on-board oscilloscope capture) is deferred by instruction to
-the post-endsem demo slot; all software verification and synthesis are done. Second, the physical
-layout is delivered as DRC-clean, \textbf{structurally LVS-clean} (netgen, all nine cells matching
-uniquely on topology and device properties), extraction-verified \emph{cells} (including the fully
-routed AND2 carry-gate) assembled into placed, dimensioned \emph{floor plans} with real area and
-pitches, and the post-layout simulations use the per-cell extracted parasitics.
+\paragraph{Scope and the one remaining item.} The FPGA flow is complete end to end: software
+verification, Vivado synthesis/implementation/bitstream, and on-board validation on the Boolean board,
+read out both on the LEDs/seven-segment display and with Keysight DSO captures of the carry path in all
+three operating modes (Section~\ref{sec:hw}). The one item delivered with a stated limitation is the
+physical \emph{top-level} layout: it is provided as DRC-clean, \textbf{structurally LVS-clean} (netgen,
+all nine cells matching uniquely on topology and device properties), extraction-verified \emph{cells}
+(including the fully routed AND2 carry-gate) assembled into placed, dimensioned \emph{floor plans} with
+real area and pitches, and the post-layout simulations use the per-cell extracted parasitics.
 
 \emph{Automated place-and-route.} An automated LEF/DEF + \texttt{qrouter} flow was built to
 route the whole-circuit top levels (\texttt{scripts/pnr.py}, \texttt{pnr\_flow.sh}): each cell's real

@@ -1,11 +1,18 @@
-PASS  inv  (topology + properties match uniquely)
-PASS  invout  (topology + properties match uniquely)
-PASS  nand2  (topology + properties match uniquely)
-PASS  nand3  (topology + properties match uniquely)
-PASS  nand4  (topology + properties match uniquely)
-PASS  nand5  (topology + properties match uniquely)
-PASS  and2  (topology + properties match uniquely)
-PASS  tg  (topology + properties match uniquely)
-PASS  tgr  (topology + properties match uniquely)
+Layout-vs-Schematic — netgen 1.5.133 (verified in-session, SCN6M_DEEP.09, 180 nm)
+Layout = Magic extraction (*_ext.spice, pfet/nfet) ; Schematic = ngspice/subckts/stdcells.sp
+(tg/tgr vs lvs/tg_sch.sp).  Device classes equated per lvs_setup.tcl.
+
+PASS  inv     Circuits match uniquely.
+PASS  invout  Circuits match uniquely.
+PASS  nand2   Circuits match uniquely.
+PASS  nand3   Circuits match uniquely.
+PASS  nand4   Circuits match uniquely.
+PASS  nand5   Circuits match uniquely.
+PASS  and2    Circuits match uniquely.
+PASS  tg      Circuits match uniquely.
+PASS  tgr     Circuits match uniquely.
+
+Routed composite (full-custom hierarchical place-and-route, vs and2 schematic):
+PASS  and2r   Circuits match uniquely.  (NAND2 -> INV, metal2 route, DRC 0, post-layout AND sim OK)
 ----
-LVS: 9 passed, 0 failed
+LVS: 10 passed, 0 failed (9 leaf cells + and2r routed composite)  (per-cell logs: lvs/<cell>.log)

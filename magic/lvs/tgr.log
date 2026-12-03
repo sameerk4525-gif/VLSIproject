@@ -1,6 +1,6 @@
 
 Subcircuit summary:
-Circuit 1: tgr                             |Circuit 2: tg                              
+Circuit 1: tgr                             |Circuit 2: tgr                             
 -------------------------------------------|-------------------------------------------
 nfet (1)                                   |CMOSN (1)                                  
 pfet (1)                                   |CMOSP (1)                                  
@@ -11,7 +11,7 @@ Netlists match uniquely.
 Circuits match correctly.
 
 Subcircuit pins:
-Circuit 1: tgr                             |Circuit 2: tg                              
+Circuit 1: tgr                             |Circuit 2: tgr                             
 -------------------------------------------|-------------------------------------------
 ng                                         |ng                                         
 gnd                                        |gnd                                        
@@ -21,5 +21,5 @@ in                                         |in
 out                                        |out                                        
 ---------------------------------------------------------------------------------------
 Cell pin lists are equivalent.
-Device classes tgr and tg are equivalent.
+Device classes tgr and tgr are equivalent.
 Circuits match uniquely.

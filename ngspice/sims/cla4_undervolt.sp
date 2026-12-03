@@ -15,22 +15,23 @@ Sameer-2025102012-PartI-CLA4-undervolting
 .include ../subckts/cla4_core.sp
 
 .param VDD=1.8
+.csparam vddval={VDD}
 Vdd vdd 0 DC {VDD}
 
-* sensitising context (B=0, a3..a1=1, cin=1): every carry = f(p0)
+* sensitising context (B=0, a3..a1=1, cin=1): every carry = f(p0).
+* The logic-high inputs are tied to the vdd node so that one `alter Vdd`
+* in the sweep scales the whole stimulus (no .param re-parse needed).
 Vb0 b0 0 DC 0
 Vb1 b1 0 DC 0
 Vb2 b2 0 DC 0
 Vb3 b3 0 DC 0
-Va1 a1 0 DC {VDD}
-Va2 a2 0 DC {VDD}
-Va3 a3 0 DC {VDD}
-Vcin cin 0 DC {VDD}
 
-* a0 toggles with 40 ns period (20 ns high / 20 ns low), first rise @20n
-Va0 a0 0 PULSE(0 {VDD} 20n 100p 100p 20n 40n)
+* a0 toggles with 40 ns period (20 ns high / 20 ns low), first rise @20n.
+* a0ctrl is a 0->1 logic pulse; Ba0 scales it to the current rail v(vdd).
+Va0ctrl a0ctrl 0 PULSE(0 1 20n 100p 100p 20n 40n)
+Ba0 a0 0 V='v(vdd)*v(a0ctrl)'
 
-Xcla a0 a1 a2 a3 b0 b1 b2 b3 cin s0 s1 s2 s3 cout vdd 0 cla4
+Xcla a0 vdd vdd vdd b0 b1 b2 b3 vdd s0 s1 s2 s3 cout vdd 0 cla4
 Xo0 s0 so0 vdd 0 invout
 Xo1 s1 so1 vdd 0 invout
 Xo2 s2 so2 vdd 0 invout
@@ -42,15 +43,19 @@ Co2 so2 0 5f
 Co3 so3 0 5f
 Coc soc 0 5f
 
+* Single-voltage run. t_pd is read at THIS supply's own 50% point
+* (vh = VDD/2). The VDD sweep is driven by scripts/undervolt_sweep.sh, which
+* overrides .param VDD per run and collects one row per voltage into
+* ngspice/plots/cla4_undervolt.dat. Run that script for the full curve;
+* standalone this deck reports the 1.8 V operating point.
 .control
+let vh = vddval/2
 tran 10p 180n
-* critical-path delay at this voltage: a0 rise @20n -> s3 falls (1111->0000)
-* measured at this voltage's own 50% point (__VH__ = VDD/2, set by sweep)
-meas tran tpd_s3 TRIG v(a0) VAL=__VH__ RISE=1 TARG v(s3) VAL=__VH__ FALL=1
-* average supply power over 3 full switching cycles (60n..180n)
+meas tran tpd_s3 TRIG v(a0) VAL=$&vh RISE=1 TARG v(s3) VAL=$&vh FALL=1
 meas tran iavg AVG i(Vdd) FROM=60n TO=180n
-* correctness: sample s3 deep in each stable half-cycle
 meas tran s3_hi FIND v(s3) AT=19n
 meas tran s3_lo FIND v(s3) AT=39n
+let pavg = abs(iavg)*vddval
+echo "$&vddval  $&tpd_s3  $&pavg  $&s3_hi  $&s3_lo" >> ../plots/cla4_undervolt.dat
 .endc
 .end

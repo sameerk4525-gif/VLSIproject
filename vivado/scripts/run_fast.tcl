@@ -10,7 +10,8 @@ set fh [open $xdc w]
 puts $fh "create_clock -period $period -name clk \[get_ports clk\]"
 close $fh
 
-read_verilog [glob rtl/*.v]
+read_verilog {verilog/cla4.v verilog/cla4_reg.v verilog/carry_gate.v \
+              verilog/simd_adder8.v verilog/simd_adder8_reg.v}
 read_xdc $xdc
 
 synth_design -top $top -part $part -directive PerformanceOptimized

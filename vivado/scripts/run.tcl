@@ -4,8 +4,9 @@ set part xc7s50csga324-1
 set out  vivado/out/$top
 file mkdir $out
 
-read_verilog [glob rtl/*.v]
-read_xdc vivado/timing.xdc
+read_verilog {verilog/cla4.v verilog/cla4_reg.v verilog/carry_gate.v \
+              verilog/simd_adder8.v verilog/simd_adder8_reg.v}
+read_xdc vivado/constraints/timing.xdc
 
 synth_design -top $top -part $part
 report_utilization    -file $out/synth_util.rpt
