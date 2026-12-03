@@ -40,6 +40,7 @@ vivado/     Boolean-board FPGA flow (Part III.2)
 | Undervolting | functional down to V_min ≈ 0.6 V, ≈11× power reduction |
 | SIMD reconfig penalty | +68 / **+101 ps** delay, +2.5 % power, +31 % EDP (8-bit mode) |
 | Magic std-cell library | INV, INVOUT, NAND2–5, AND2, TG — **9 cells DRC-clean + LVS-clean** (netgen) |
+| Routed top-level layout | CLA **DRC-0** (54 cells, 248 FETs) · SIMD **DRC-0** (109 cells, 502 FETs) — router-friendly cells, metal2/3 routing; top-level LVS deferred |
 | FPGA hardware (Boolean board) | sum correct on LEDs; DSO: C_out tracks C_in, carry blocked in dual 4-bit mode |
 
 ## Reproduce

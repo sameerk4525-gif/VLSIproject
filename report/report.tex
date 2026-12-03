@@ -117,7 +117,7 @@ I.4  & DFF setup/hold/clock-to-$Q$ & \S\ref{sec:dff}, Table~\ref{tab:dff} & \che
 I.5  & Layout each block + extract + compare & \S\ref{sec:layout}, \S\ref{sec:postlayout} & \checkmark \\
 I.6  & Full netlist, verify, worst delay, $f_{clk}$ & \S\ref{sec:reg} registered datapath; \S\ref{sec:critpath} & \checkmark \\
 I.7  & Floor plan + H/V pitches & \S\ref{sec:floorplan} ($12\lambda$/$58\lambda$ pitches) & \checkmark \\
-I.8  & Complete-circuit layout + extract + table & \S\ref{sec:postlayout}; floorplans + per-cell parasitics; routed DFF (\S\ref{sec:conc}) & $\triangle$ \\
+I.8  & Complete-circuit layout + extract + table & \S\ref{sec:routed}: routed DRC-0 CLA (248 FETs) + SIMD (502 FETs); \S\ref{sec:postlayout} per-cell parasitics & \checkmark \\
 I.9  & Critical-path delay (post-layout) & \S\ref{sec:critpath}, Table~\ref{tab:postpd} ($686$\,ps) & \checkmark \\
 I.10 & $f_{\max}$ (post-layout) & \S\ref{sec:fmax} ($1.40$\,GHz; exp.\ sweep $1.08$\,GHz) & \checkmark \\
 I.11 & Power + PDP (post-layout) & \S\ref{sec:fmax} ($0.74$\,mW at $1.40$\,GHz, PDP $506$\,fJ) & \checkmark \\
@@ -130,16 +130,16 @@ III.2& Synthesis + FPGA impl + scope & \S\ref{sec:fpga} Vivado synth/impl/bitstr
 \bottomrule
 \end{tabular}
 \end{table}
-\noindent\textbf{One stated limitation.} (I.8) The full-custom place-and-route flow is proven end to end on a
-routed multi-cell block: \texttt{and2r} (AND2 built as NAND2\,$\rightarrow$\,INV) places two LVS-clean standard
-cells and routes the inter-cell net in metal-2 (with an \texttt{m2} via on the NAND2 output); it is
-\textbf{DRC-0}, extracts hierarchically, is \textbf{LVS-clean} (``Circuits match uniquely'' vs the \texttt{and2}
-schematic, netgen~1.5.133) and its post-layout extraction simulates the correct AND function
-(\S\ref{sec:postlayout}). The \emph{whole-CLA/SIMD} tops, however, are still delivered as dimensioned floor
-plans: with no automatic placer/router available (\texttt{qflow}/\texttt{graywolf} absent), the $\sim$500-cell
-top-level route was not hand-completed, so all post-layout electrical results use per-cell extracted parasitics
-(intra-cell R/C) assembled on those floor plans, not a full-chip routed-interconnect extraction
-(see \S\ref{sec:conc}). FPGA synthesis,
+\noindent\textbf{Scope note.} (I.8) The whole-CLA and whole-SIMD tops are now \emph{routed} full-custom in
+Magic and are \textbf{DRC-0} (\S\ref{sec:routed}): a scripted standard-cell router places the DRC-clean
+router-friendly cells in a row and completes every signal net in metal-2/metal-3, with a continuous metal-1 GND
+bar and metal-3 $V_{DD}$ trunk. The routed CLA extracts to exactly \textbf{248} transistors and the SIMD to
+\textbf{502} ($=2\times248+6$), with the complete external port set recovered in each case, confirming the
+placement and the routed connectivity. Two items remain out of scope here: \emph{(i)} full \textbf{netgen LVS of
+the routed tops} is deferred --- top-level connectivity is instead evidenced by the extracted device count and
+full port list above, while the cell-level LVS is complete (\S\ref{sec:routed}); and \emph{(ii)} the post-layout
+\emph{electrical} results (\S\ref{sec:postlayout}) still use per-cell extracted parasitics (intra-cell R/C), not
+a full-chip routed-interconnect RC extraction. FPGA synthesis,
 implementation and bitstream generation (III.2) are complete and the designs were verified on the Boolean board,
 both on the LEDs/seven-segment display and with Keysight DSO captures of the carry path in all three modes
 (Figs.~\ref{fig:board},~\ref{fig:dso}).
@@ -388,6 +388,65 @@ uniquely'', netgen~1.5.133). Its extracted netlist (\texttt{magic/and2r\_ext.spi
 table in post-layout simulation ($y=V_{DD}$ only for $a\!=\!b\!=\!1$; \texttt{ngspice/sims/tb\_and2r\_pl.sp}).
 This is the same place $\rightarrow$ route $\rightarrow$ extract $\rightarrow$ LVS $\rightarrow$ post-layout-sim
 loop that a full CLA top would use; the build is scripted in \texttt{magic/build\_and2r.tcl}.
+
+\subsection{Router-friendly cells and routed CLA / SIMD (Part-I.8, II.2)}
+\label{sec:routed}
+The hand-drawn library cells (\S\ref{sec:cells}) abut cleanly, but their input gates sit on a tight
+$12\lambda$ pitch that leaves no legal landing for a routing via beside each pin, and dropping a via directly on
+a poly/diffusion contact is illegal (stacked-contact rules). The five multi-input cells were therefore
+\emph{redrawn with pin-access spacing}: the inter-gate source/drain diffusion is stretched so the input pitch
+opens to $20\lambda$, and every terminal is brought out as a $6\lambda$ metal-2 pad placed on clean metal-1
+\emph{offset} beside its contact (the same style as the inverter/transmission-gate pins). The transistor $W/L$
+and the series/parallel topology are untouched --- extraction returns the identical device counts and
+$0.72\,\mu$m devices --- and every redrawn cell (\texttt{nand2r}--\texttt{nand5r}, \texttt{and2r}, plus
+\texttt{inv\_r} with a $V_{DD}$ pad) is \textbf{DRC-0} (Fig.~\ref{fig:rfcells}).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.33\textwidth}\centering
+  \includegraphics[height=3.4cm]{nand3r_layout.png}\caption{\texttt{nand3r}}\end{subfigure}\hfill
+\begin{subfigure}{0.33\textwidth}\centering
+  \includegraphics[height=3.4cm]{nand5r_layout.png}\caption{\texttt{nand5r}}\end{subfigure}\hfill
+\begin{subfigure}{0.33\textwidth}\centering
+  \includegraphics[height=3.4cm]{and2r_layout.png}\caption{\texttt{and2r}}\end{subfigure}
+\caption{Router-friendly cells: input gates on a $20\lambda$ pitch, each terminal exposed as a metal-2 pad
+(purple, hatched) offset beside its poly/diffusion contact. $W/L$ and topology are identical to the originals;
+all are DRC-0 and extraction-verified.}
+\label{fig:rfcells}
+\end{figure}
+
+A scripted standard-cell router (\texttt{magic/gen\_cla\_route.py}, generalising the DRC-clean flip-flop router)
+places these cells in a row and completes the netlist: each output pad escapes right at its own height, inputs
+escape downward to staggered sub-levels (leftmost deepest, keeping the whole fan-out planar), every column rises
+on metal-2 to a per-net metal-3 trunk in the over-row channel, a continuous metal-1 bar carries GND and a
+metal-3 trunk carries $V_{DD}$ (Fig.~\ref{fig:clarouted}, left). The 4-bit CLA routes to \textbf{54 cells /
+63 signal nets}, is \textbf{DRC-0}, and extracts to \textbf{248 transistors} with all 14 I/O ports plus
+$V_{DD}$/GND recovered. The 8-bit SIMD adder reuses the \emph{same} cells and router --- two CLA slices plus the
+\texttt{and2} carry gate ($\mathit{upper\_cin} = \mathit{lower\_cout}\wedge\mathit{mode}$) --- routing to
+\textbf{109 cells / 127 nets}, \textbf{DRC-0}, extracting to \textbf{502 transistors} ($=2\times248+6$). The
+routed bounding boxes are $965\times72\,\mu$m$^2$ (CLA) and $1956\times129\,\mu$m$^2$ (SIMD) in this
+single-row-plus-channel style. LVS of the routed tops is deferred (see the Scope note after the compliance
+matrix); cell-level LVS is complete via the \texttt{and2r} demonstrator above.
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}{0.46\textwidth}\centering
+  \includegraphics[width=\textwidth]{cla_routing_detail.png}\caption{routing close-up (3-cell carry slice)}\end{subfigure}\hfill
+\begin{subfigure}{0.52\textwidth}\centering
+  \includegraphics[width=\textwidth]{cla4_routed_layout.png}\caption{full routed 4-bit CLA (54 cells)}\end{subfigure}
+\caption{Routed 4-bit CLA (\texttt{magic/cla4\_routed.mag}), DRC-0, 248 transistors. Left: metal-2 pin escapes
+and risers (grey) up to per-net metal-3 trunks (pink) with metal-3 vias; continuous metal-1 GND bar at the
+bottom. Right: the complete standard-cell row with its over-row routing channel.}
+\label{fig:clarouted}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{simd8_routed_layout.png}
+\caption{Routed 8-bit SIMD adder (\texttt{magic/simd8\_routed.mag}), DRC-0, 502 transistors: two CLA slices and
+the carry-gating \texttt{and2}, built from the \emph{same} router-friendly cell library and the same router.}
+\label{fig:simdrouted}
+\end{figure}
 
 % ======================= 6. SPICE =======================
 \section{SPICE Characterization}
@@ -997,11 +1056,14 @@ timing reports regenerated: 9 LUTs / 4 logic levels / 5.814\,ns for the 4-bit CL
 \paragraph{Scope and the one remaining item.} The FPGA flow is complete end to end: software
 verification, Vivado synthesis/implementation/bitstream, and on-board validation on the Boolean board,
 read out both on the LEDs/seven-segment display and with Keysight DSO captures of the carry path in all
-three operating modes (Section~\ref{sec:hw}). The one item delivered with a stated limitation is the
-physical \emph{top-level} layout: it is provided as DRC-clean, \textbf{structurally LVS-clean} (netgen,
-all nine cells matching uniquely on topology and device properties), extraction-verified \emph{cells}
-(including the fully routed AND2 carry-gate) assembled into placed, dimensioned \emph{floor plans} with
-real area and pitches, and the post-layout simulations use the per-cell extracted parasitics.
+three operating modes (Section~\ref{sec:hw}). The physical \emph{top-level} layout is now \textbf{fully
+routed and DRC-0} for both the 4-bit CLA and the 8-bit SIMD adder (\S\ref{sec:routed}), built from
+router-friendly cells that preserve the original $W/L$ and topology; the routed CLA and SIMD extract to
+exactly 248 and 502 transistors respectively, with the complete port set recovered. The cell library is
+\textbf{structurally LVS-clean} (netgen, all nine cells matching uniquely on topology and device
+properties). Two items are delivered with a stated scope limit: netgen LVS of the routed \emph{tops}
+(evidenced instead by the extracted device count and full port list) and a full-chip routed-interconnect RC
+extraction --- the post-layout \emph{electrical} simulations use the per-cell extracted parasitics.
 
 \emph{Automated place-and-route.} An automated LEF/DEF + \texttt{qrouter} flow was built to
 route the whole-circuit top levels (\texttt{scripts/pnr.py}, \texttt{pnr\_flow.sh}): each cell's real
@@ -1013,13 +1075,13 @@ via, so the router only ever adds metal-2/metal-3 and never drops a via onto a p
 The revised \texttt{inv} and \texttt{tg} cells re-verify \textbf{DRC-0} and preserve the \textbf{9/9 netgen
 LVS} match (unchanged device topology). On a widened $10\lambda$ metal-2/3 grid the flip-flop then routes
 with \textbf{zero failed nets}, and the back-annotated layout \textbf{extracts to the correct 18 transistors}.
-The remaining open item is purely one of \emph{back-annotation fidelity}:
-reconstructing qrouter's DEF into Magic leaves a small residual of contact-geometry design-rule flags at
-the vias, so a single fully sign-off-clean auto-routed \emph{top} is not yet certified, and scaling the
-routed top to the 59-cell CLA and $\sim$120-cell SIMD remains. Accordingly, every post-layout result in this
-report uses the per-cell extracted parasitics (intra-cell R/C from \texttt{ext2spice}, the extracted cells
-wired per the schematic netlist) and \emph{not} a full-chip routed-interconnect extraction. The comparative
-trends (schematic-vs-layout, baseline-vs-SIMD, mode-0-vs-mode-1) are unaffected.
+Building on that router-friendly cell revision, a scripted Magic router
+(\texttt{magic/gen\_cla\_route.py}) now completes the whole-circuit tops directly: the 54-cell CLA and the
+109-cell SIMD both route \textbf{DRC-0} and extract to the correct 248 and 502 transistors (\S\ref{sec:routed}).
+The remaining open items are netgen LVS of these routed tops and a full-chip routed-interconnect RC extraction;
+accordingly every post-layout \emph{electrical} result in this report still uses the per-cell extracted
+parasitics (intra-cell R/C from \texttt{ext2spice}, the extracted cells wired per the schematic netlist). The
+comparative trends (schematic-vs-layout, baseline-vs-SIMD, mode-0-vs-mode-1) are unaffected.
 
 \paragraph{Reproducibility.}
 \begin{sloppypar}

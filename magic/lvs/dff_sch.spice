@@ -1,0 +1,21 @@
+* DFF schematic reference for LVS : master-slave, 5 inv + 4 tg (18 FETs)
+* matches ngspice/sims/dff.sp .subckt dff
+.subckt inv a y vdd gnd
+MP y a vdd vdd CMOSP W=0.72u L=0.18u
+MN y a gnd gnd CMOSN W=0.72u L=0.18u
+.ends
+.subckt tg in out ng pg vdd gnd
+MN out ng in gnd CMOSN W=0.72u L=0.18u
+MP out pg in vdd CMOSP W=0.72u L=0.18u
+.ends
+.subckt dff d clk q vdd gnd
+Xclkb clk clkb vdd gnd inv
+Xtgm   d   mi  clkb clk vdd gnd tg
+Xim1   mi  mo  vdd gnd inv
+Xim2   mo  mfb vdd gnd inv
+Xtgmf  mfb mi  clk clkb vdd gnd tg
+Xtgs   mo  si  clk clkb vdd gnd tg
+Xisq   si  q   vdd gnd inv
+Xisfb  q   sfb vdd gnd inv
+Xtgsf  sfb si  clkb clk vdd gnd tg
+.ends

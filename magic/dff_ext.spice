@@ -1,0 +1,30 @@
+* NGSPICE file created from dff_routed.ext - technology: scmos
+
+.global Vdd Gnd 
+
+.subckt tg in out ng pg vdd gnd
+M1000 out pg in vdd pfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.648p ps=3.24u
+M1001 out ng in Gnd nfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.648p ps=3.24u
+.ends
+
+.subckt inv a y vdd gnd
+M1000 y a vdd vdd pfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.648p ps=3.24u
+M1001 y a gnd Gnd nfet w=0.72u l=0.18u
++  ad=0.5184p pd=2.88u as=0.648p ps=3.24u
+.ends
+
+.subckt dff_routed d clk q vdd gnd
+Xtg_0 d inv_1/a tg_3/ng clk vdd gnd tg
+Xtg_2 tg_2/in inv_3/a clk tg_3/ng vdd gnd tg
+Xtg_1 tg_1/in inv_1/a clk tg_3/ng vdd gnd tg
+Xtg_3 tg_3/in inv_3/a tg_3/ng clk vdd gnd tg
+Xinv_0 clk tg_3/ng vdd gnd inv
+Xinv_1 inv_1/a tg_2/in vdd gnd inv
+Xinv_2 tg_2/in tg_1/in vdd gnd inv
+Xinv_3 inv_3/a q vdd gnd inv
+Xinv_4 q tg_3/in vdd gnd inv
+.ends
+
