@@ -7,10 +7,10 @@ Sameer-2025102012-PartI-registered-CLA-fsweep
 * Edges at TC,2TC,3TC,...  Output register captures phase-2 result at
 * edge-3; it is sampled at 3.5*TC. If TC < tCQ+tpd+tsetup the CLA cannot
 * settle between edge-2 and edge-3 and the captured result is wrong.
-* __LIB__ is replaced by stdcells.sp or stdcells_pl.sp by the driver.
+* default = schematic stdcells.sp; use stdcells_pl.sp for the post-layout sweep.
 *======================================================================
 .include ../models/TSMC_180nm.txt
-.include __LIB__
+.include ../subckts/stdcells.sp   ;; schematic; swap to stdcells_pl.sp for post-layout
 .include ../subckts/cla4_core.sp
 .param VDD=1.8
 .param TC=1n
@@ -72,7 +72,7 @@ Cl3 s3b 0 5f
 Clc cob 0 5f
 
 .control
-tran 2p __TSTOP__
+tran 2p 10n   ;; 10 clock periods at default TC=1n (driver overrides TC/TSTOP for the sweep)
 * sample phase-2 registered result at 3.5*TC (expect S=0000, Cout=1)
 wrdata cla4_reg_sweep.dat v(s0q) v(s1q) v(s2q) v(s3q) v(coq)
 .endc

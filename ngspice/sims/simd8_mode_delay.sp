@@ -9,10 +9,10 @@ Sameer-2025102012-PartII-SIMD8-mode-delays
 *   mode 1 (dual) : cin1 gated to 0, upper nibble static; a0 drives only
 *                   the low nibble => worst path is a0 -> S3 (4-bit).
 * Each measured output drives the 20L/10L inverter + 5fF.
-* __LIB__ replaced by stdcells.sp / stdcells_pl.sp.
+* default = schematic stdcells.sp; use stdcells_pl.sp for the post-layout sweep.
 *======================================================================
 .include ../models/TSMC_180nm.txt
-.include __LIB__
+.include ../subckts/stdcells.sp   ;; schematic; swap to stdcells_pl.sp for post-layout
 .include ../subckts/cla4_core.sp
 .include ../subckts/simd8_core.sp
 .param VDD=1.8
