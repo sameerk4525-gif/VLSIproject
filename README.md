@@ -11,9 +11,15 @@ report/     Final report (PDF + LaTeX source + figures)
 verilog/    RTL (cla4, cla4_gate, simd_adder8) + testbenches + synth.tcl
 ngspice/    SPICE netlists (std-cells, CLA, DFF, SIMD, undervolt) + model + plots
 magic/      Magic layouts (.mag), SCN6M_DEEP tech, build/extract TCLs, LVS logs
-vivado/     Per-design sources, constraints (.xdc), bitstream (.bit) and reports
-            vivado/cla4/   — 4-bit CLA
-            vivado/simd8/  — SIMD 8-bit adder
+vivado/     Boolean-board FPGA flow (Part III.2)
+            board_top/     — board wrappers top_cla4.v, top_simd.v (+ btn_toggle, sq_div)
+            bitstream/     — top_cla4.bit, top_simd.bit
+            constraints/   — board + timing .xdc
+            reports/       — synth/impl timing, utilisation, critical path (100 MHz + f_max)
+            dso_images/    — oscilloscope captures (C_in / C_out on PmodA)
+            led_images/    — on-board LED/7-seg results
+            scripts/       — run.tcl, run_fast.tcl, board.tcl
+            HOWTO_LAB.txt  — board programming + scope hookup guide
 ```
 
 ## Key results
