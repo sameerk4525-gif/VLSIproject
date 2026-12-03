@@ -1,39 +1,45 @@
 # VLSI Course Project — 4-bit CLA & SIMD-Reconfigurable 8-bit Adder
-Sameer Khan · 180 nm, λ=0.09 µm, V_DD=1.8 V
 
-[Final report](CourseProject_Report.pdf) · [Implementation evidence](Implementation_Evidence.pdf) · [Progress report](docs/PROGRESS_REPORT.md)
+**Sameer Khan · 2025102012**
+180 nm CMOS (SCMOS, λ = 0.09 µm), V_DD = 1.8 V · Tools: NGSPICE, Magic, Icarus Verilog, Xilinx Vivado
 
-## Layout of this folder
+📄 **[Final report](report/CourseProject_Report.pdf)**
+
+## Repository layout
 ```
-cla/                  Vivado project and bitstream for the 4-bit CLA
-simd/                 Vivado project and bitstream for the 8-bit SIMD adder
-verilog/              Verilog RTL + gate-level + testbenches (iverilog/vvp) + synth.tcl
-spice/                NGSPICE netlists: stdcells, CLA core, DFF, output inverter
-magic/                MAGIC layout (SCN6M_DEEP tech): extraction flow + invout cell
-docs/                 Progress report + figures (docs/figs/*.png)
-docs/vivado_reports/  Vivado synthesis reports (utilisation, timing)
-scripts/              capture_waveforms.sh, plot_layout.sh, add_to_vivado.tcl, synth.tcl
-run_all.sh            Re-runs every simulation + ngspice colour plots
-```
-
-## Quick start
-```bash
-./run_all.sh                         # sims + ngspice colour plots (headless)
-scripts/capture_waveforms.sh         # genuine GTKWave screenshots  (needs display)
-scripts/plot_layout.sh               # genuine MAGIC layout plot     (needs display)
+report/     Final report (PDF + LaTeX source + figures)
+verilog/    RTL (cla4, cla4_gate, simd_adder8) + testbenches + synth.tcl
+ngspice/    SPICE netlists (std-cells, CLA, DFF, SIMD, undervolt) + model + plots
+magic/      Magic layouts (.mag), SCN6M_DEEP tech, build/extract TCLs, LVS logs
+vivado/     Per-design sources, constraints (.xdc), bitstream (.bit) and reports
+            vivado/cla4/   — 4-bit CLA
+            vivado/simd8/  — SIMD 8-bit adder
 ```
 
-## Key results (mid-eval checkpoint)
+## Key results
 | Item | Result |
 |---|---|
-| 4-bit CLA Verilog | PASS — exhaustive 512 vectors (behav + gate-level) |
-| SIMD 8-bit Verilog | PASS — both modes, directed + 400 random |
-| **Vivado synth (xc7s50csga324-1)** | cla4: 9 LUT, 5.81 ns, 4 levels · simd8: 9 LUT, 7.57 ns, 7 levels |
-| Output inverter 20λ/10λ | V_M = 0.849 V, rail-to-rail |
-| D flip-flop | t_CQ ≈ 95/122 ps, t_setup ≈ 82 ps, t_hold ≈ 0 ps |
-| 4-bit CLA critical path (A=1111,B=0,C0 0→1) | t_pd,max ≈ 342 ps (S3); f_max,schematic ≈ 2.36 GHz |
-| SIMD penalty (A=FF,B=0,Cin0 0→1, schematic) | Δt_pd +63 ps (+9.3%), ΔP +1.3%, EDP +21%; dual-mode saves 54% power |
-| MAGIC std-cell library | INV(20λ/10λ) + NAND2/3/4/5 — **5 cells DRC-clean**, correct extraction |
+| Verilog (CLA / SIMD) | PASS — exhaustive self-checking (512 / 262,144 vectors), 0 errors |
+| Vivado synth (xc7s50csga324-1) | cla4: 9 LUT, 5.814 ns, 4 levels · simd8: 9 LUT, 7.572 ns, 7 levels |
+| Output inverter (20λ/10λ) | V_M ≈ 0.85 V, rail-to-rail |
+| D flip-flop (sch / post-layout) | t_CQ 98–112 / 135–155 ps · t_setup 25 / 50 ps · t_hold −40 / −20 ps |
+| CLA critical path (own vector, both edges) | 494 ps schematic / **686 ps post-layout** (S3) |
+| CLA f_max | 2.09 / 1.40 GHz (formula) · **1.08 GHz** (measured period sweep) |
+| CLA post-layout power / PDP | 0.74 mW / 506 fJ (at 1.40 GHz, 10 cycles) |
+| Undervolting | functional down to V_min ≈ 0.6 V, ≈11× power reduction |
+| SIMD reconfig penalty | +68 / **+101 ps** delay, +2.5 % power, +31 % EDP (8-bit mode) |
+| Magic std-cell library | INV, INVOUT, NAND2–5, AND2, TG — **9 cells DRC-clean + LVS-clean** (netgen) |
+| FPGA hardware (Boolean board) | sum correct on LEDs; DSO: C_out tracks C_in, carry blocked in dual 4-bit mode |
 
-Figures are **native tool output** (ngspice colour hardcopy, GTKWave screenshots, MAGIC plot) —
-not re-plotted. Required tools include `ngspice`, `iverilog`/`vvp`, `magic`, and Vivado 2025.1.
+## Reproduce
+```bash
+# Verilog
+cd verilog && iverilog -o tb tb_cla4.v cla4.v && vvp tb
+# SPICE
+cd ngspice && ngspice cla4_critpath.sp
+# Magic (needs display)
+cd magic && magic -d XR -T SCN6M_DEEP.09.tech27 nand2.mag
+```
+
+All figures in the report are native tool output (NGSPICE hardcopy, GTKWave screenshots,
+Magic layouts, Keysight DSO captures) — not re-plotted.
