@@ -7,9 +7,9 @@ Sameer-2025102012-PartI-registered-CLA-Fig1i
 *   a rising edge appear, added, and are re-registered at the next edge.
 * Schematic deck (stdcells_pl.sp). Post-layout = cla4_reg_pl.sp.
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells_pl.sp
-.include cla4_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells_pl.sp
+.include ../subckts/cla4_core.sp
 .param VDD=1.8
 
 * ---- transmission gate + master-slave DFF ----

@@ -11,10 +11,10 @@ Sameer-2025102012-PartII-SIMD8-mode-delays
 * Each measured output drives the 20L/10L inverter + 5fF.
 * __LIB__ replaced by stdcells.sp / stdcells_pl.sp.
 *======================================================================
-.include TSMC_180nm.txt
+.include ../models/TSMC_180nm.txt
 .include __LIB__
-.include cla4_core.sp
-.include simd8_core.sp
+.include ../subckts/cla4_core.sp
+.include ../subckts/simd8_core.sp
 .param VDD=1.8
 Vdd vdd 0 DC {VDD}
 Vm0 mode0 0 DC 0

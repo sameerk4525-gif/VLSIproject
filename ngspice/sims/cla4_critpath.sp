@@ -18,9 +18,9 @@ Sameer-2025102012-PartI-CLA4-criticalpath-own-vector
 *   a0=0 : A=1110,B=0,cin=1 -> 15 -> S=1111, cout=0
 *   a0=1 : A=1111,B=0,cin=1 -> 16 -> S=0000, cout=1
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells.sp
-.include cla4_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
+.include ../subckts/cla4_core.sp
 
 .param VDD=1.8
 Vdd vdd 0 DC {VDD}

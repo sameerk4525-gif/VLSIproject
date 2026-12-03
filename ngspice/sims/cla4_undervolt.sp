@@ -10,9 +10,9 @@ Sameer-2025102012-PartI-CLA4-undervolting
 *   - P_avg(V)     : average supply power over whole-cycle switching
 * Steady-state correctness is checked from the rail levels of s3.
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells.sp
-.include cla4_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
+.include ../subckts/cla4_core.sp
 
 .param VDD=1.8
 Vdd vdd 0 DC {VDD}

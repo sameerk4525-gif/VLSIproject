@@ -1,7 +1,7 @@
 Sameer-2025102012-PartI-OutputInverter-VTC
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
 .param VDD=1.8
 Vdd vdd 0 DC {VDD}
 Vin a 0 DC 0

@@ -1,7 +1,11 @@
 DFF hold-time characterization
-.include TSMC_180nm.txt
-.include stdcells_pl.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
 .param VDD=1.8
+.subckt tg in out ng pg vdd gnd
+MN in ng out gnd CMOSN W=0.72u L=0.18u
+MP in pg out vdd CMOSP W=0.72u L=0.18u
+.ends
 .subckt dff d clk q vdd gnd
 Xclkb clk clkb vdd gnd inv
 Xtgm d mi clkb clk vdd gnd tg

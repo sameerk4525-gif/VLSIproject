@@ -9,7 +9,11 @@
 ```
 report/     Final report (PDF + LaTeX source + figures)
 verilog/    RTL (cla4, cla4_gate, simd_adder8) + testbenches + synth.tcl
-ngspice/    SPICE netlists (std-cells, CLA, DFF, SIMD, undervolt) + model + plots
+ngspice/    SPICE, organised by type
+            models/    — TSMC 180 nm device model
+            subckts/   — library building blocks (stdcells, stdcells_pl, cla4_core, simd8_core)
+            sims/      — runnable test decks (VTC, critical path, DFF, reg, undervolt, SIMD)
+            plots/     — NGSPICE hardcopy plots (.ps)
 magic/      Magic layouts (.mag), SCN6M_DEEP tech, build/extract TCLs, LVS logs
 vivado/     Boolean-board FPGA flow (Part III.2)
             board_top/     — board wrappers top_cla4.v, top_simd.v (+ btn_toggle, sq_div)
@@ -42,7 +46,7 @@ vivado/     Boolean-board FPGA flow (Part III.2)
 # Verilog
 cd verilog && iverilog -o tb tb_cla4.v cla4.v && vvp tb
 # SPICE
-cd ngspice && ngspice cla4_critpath.sp
+cd ngspice/sims && ngspice cla4_critpath.sp
 # Magic (needs display)
 cd magic && magic -d XR -T SCN6M_DEEP.09.tech27 nand2.mag
 ```

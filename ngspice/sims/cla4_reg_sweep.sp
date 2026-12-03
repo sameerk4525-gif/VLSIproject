@@ -9,9 +9,9 @@ Sameer-2025102012-PartI-registered-CLA-fsweep
 * settle between edge-2 and edge-3 and the captured result is wrong.
 * __LIB__ is replaced by stdcells.sp or stdcells_pl.sp by the driver.
 *======================================================================
-.include TSMC_180nm.txt
+.include ../models/TSMC_180nm.txt
 .include __LIB__
-.include cla4_core.sp
+.include ../subckts/cla4_core.sp
 .param VDD=1.8
 .param TC=1n
 

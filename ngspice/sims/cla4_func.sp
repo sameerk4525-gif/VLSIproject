@@ -8,9 +8,9 @@ Sameer-2025102012-PartI-CLA4-functional
 *   V3: 9+7+0 = 16  -> sum=0000 c=1
 *   V4: 10+5+0= 15  -> sum=1111 c=0
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells.sp
-.include cla4_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
+.include ../subckts/cla4_core.sp
 .param VDD=1.8
 
 Vdd vdd 0 DC {VDD}

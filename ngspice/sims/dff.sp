@@ -28,8 +28,8 @@ Xtgsf  sfb si  clkb clk vdd gnd tg        ; feedback hold when clk=0
 *----------------------------------------------------------------------
 * Testbench : verify Q captures D on rising clock edge; measure tCQ
 *----------------------------------------------------------------------
-.include TSMC_180nm.txt
-.include stdcells.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
 .param VDD=1.8
 Vdd vdd 0 DC {VDD}
 

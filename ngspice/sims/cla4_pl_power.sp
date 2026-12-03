@@ -6,9 +6,9 @@ Sameer-2025102012-PartI-CLA4-power-POSTLAYOUT
 * Worst-case switching: A=1111,B=0, cin toggled every half-period so the
 * whole carry chain + all sum bits flip each edge. Sum bits drive 20L/10L.
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells_pl.sp
-.include cla4_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells_pl.sp
+.include ../subckts/cla4_core.sp
 .param VDD=1.8
 .param TC=716p
 Vdd vdd 0 DC {VDD}

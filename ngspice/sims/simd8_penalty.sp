@@ -16,10 +16,10 @@ Sameer-2025102012-PartII-SIMD8-penalty
 *   Each S7 drives the required Wp/Wn = 20L/10L output inverter.
 *   Requires: TSMC_180nm.txt, stdcells.sp, cla4_core.sp, simd8_core.sp
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells.sp
-.include cla4_core.sp
-.include simd8_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
+.include ../subckts/cla4_core.sp
+.include ../subckts/simd8_core.sp
 .param VDD=1.8
 
 * ---- Baseline direct 8-bit CLA : cout0 wired straight into cin1 ----

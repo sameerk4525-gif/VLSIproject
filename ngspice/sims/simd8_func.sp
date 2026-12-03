@@ -6,10 +6,10 @@ Sameer-2025102012-PartII-SIMD8-functional
 *                    -> sum=0xF0, couthigh=0
 * Also measures tpd from cin0 -> s7 (worst-case carry, 8-bit mode).
 *======================================================================
-.include TSMC_180nm.txt
-.include stdcells.sp
-.include cla4_core.sp
-.include simd8_core.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells.sp
+.include ../subckts/cla4_core.sp
+.include ../subckts/simd8_core.sp
 .param VDD=1.8
 Vdd vdd 0 DC {VDD}
 

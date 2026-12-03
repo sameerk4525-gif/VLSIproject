@@ -1,12 +1,8 @@
 DFF setup-time characterization (D rises at TDATA, CLK edge fixed at 2.0n)
-.include TSMC_180nm.txt
-.include stdcells.sp
+.include ../models/TSMC_180nm.txt
+.include ../subckts/stdcells_pl.sp
 .param VDD=1.8
 
-.subckt tg in out ng pg vdd gnd
-MN in ng out gnd CMOSN W=0.72u L=0.18u
-MP in pg out vdd CMOSP W=0.72u L=0.18u
-.ends
 .subckt dff d clk q vdd gnd
 Xclkb clk clkb vdd gnd inv
 Xtgm   d   mi  clkb clk vdd gnd tg
