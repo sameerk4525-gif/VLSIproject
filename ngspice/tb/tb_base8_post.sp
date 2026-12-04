@@ -63,5 +63,7 @@ tran 2p 4.7662e-08
 meas tran ilg avg i(Vlg) from=3.0750e-09 to=4.7662e-08
 meas tran iff avg i(Vff) from=3.0750e-09 to=4.7662e-08
 wrdata out/base8_post_q.txt v(qs0) v(qs1) v(qs2) v(qs3) v(qs4) v(qs5) v(qs6) v(qs7) v(qcout) v(qk4)
+* auto plot window when run interactively (ignored in -b)
+plot v(qs0) v(qs1) v(qs2) v(qs3) v(qs4) v(qs5) v(qs6) v(qs7) v(qcout) v(qk4)
 .endc
 .end

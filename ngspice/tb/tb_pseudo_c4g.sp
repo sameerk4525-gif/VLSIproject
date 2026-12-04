@@ -35,6 +35,8 @@ Xl  c4 l vdd 0 inv
   let p_on  = -1.8 * i_on
   let p_off = -1.8 * i_off
   print p_on p_off
+  * auto plot window when run interactively (ignored in -b)
+  plot v(c0) v(c4)
 .endc
 
 .end

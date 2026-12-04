@@ -51,6 +51,8 @@ Xl  y yl vdd 0 inv
   let tphl = vecmax(hl)
   print tplh tphl
   wrdata out/oai21_post_tran.txt v(a) v(b1) v(b2) v(y)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(b1) v(b2) v(y)
 .endc
 
 .end

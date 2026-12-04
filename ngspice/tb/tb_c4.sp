@@ -55,6 +55,8 @@ Xtl  c4_t  lt   vdd 0 inv
   meas tran two_lh  trig v(c0i) val=0.9 rise=1 targ v(c4_t) val=0.9 rise=1
   meas tran two_hl  trig v(c0i) val=0.9 fall=1 targ v(c4_t) val=0.9 fall=1
   wrdata out/c4_tran.txt v(c0i) v(c4_f) v(c4_t)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(c0i) v(c4_f) v(c4_t)
 .endc
 
 .end

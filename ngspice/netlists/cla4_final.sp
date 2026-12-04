@@ -286,5 +286,7 @@ tran 2p 2.1519e-08
 meas tran ilg avg i(Vlg) from=1.5940e-09 to=2.1519e-08
 meas tran iff avg i(Vff) from=1.5940e-09 to=2.1519e-08
 wrdata cla4_final_q.txt v(qs0) v(qs1) v(qs2) v(qs3) v(qc4)
+* pop a waveform window when run interactively (ignored in -b batch mode)
+plot v(qs0) v(qs1) v(qs2) v(qs3) v(qc4)
 .endc
 .end

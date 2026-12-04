@@ -37,6 +37,8 @@ Xlp p pl vdd 0 inv
   meas tran tplh_p trig v(a) val=0.9 fall=1 td=1n targ v(p) val=0.9 rise=1 td=1n
   meas tran tphl_p trig v(a) val=0.9 fall=2 td=1n targ v(p) val=0.9 fall=1 td=1n
   wrdata out/xor2_tran.txt v(a) v(b) v(p)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(b) v(p)
 .endc
 
 .end

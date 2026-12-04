@@ -45,6 +45,8 @@ Xl2 c4n l2 vdd 0 inv
   meas tran dom_c4n trig v(phi) val=0.9 rise=2 targ v(c4n) val=0.9 rise=1
   meas tran pre_c4  trig v(phi) val=0.9 fall=1 td=1.5n targ v(c4)  val=0.9 fall=1 td=1.5n
   wrdata out/domino_c4g_post_tran.txt v(phi) v(c0) v(c4) v(c4n)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(phi) v(c0) v(c4) v(c4n)
 .endc
 
 .end

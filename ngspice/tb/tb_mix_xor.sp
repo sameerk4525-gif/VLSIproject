@@ -56,6 +56,8 @@ Xls s  sl  vdd 0 inv
   meas tran tg_lh  trig v(a) val=0.9 fall=1 td=1n targ v(s) val=0.9 rise=1 td=1n
   meas tran tg_hl  trig v(a) val=0.9 fall=2 td=1n targ v(s) val=0.9 fall=1 td=1n
   wrdata out/mix_xor_tran.txt v(a) v(b) v(p) v(pn) v(s)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(b) v(p) v(pn) v(s)
 .endc
 
 .end

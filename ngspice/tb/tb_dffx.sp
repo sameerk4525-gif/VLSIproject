@@ -33,6 +33,8 @@ Xlqn qn qnl vdd 0 inv
     echo "FAIL q"
   end
   wrdata out/dffx_tran.txt v(clk) v(d) v(q) v(qn)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(clk) v(d) v(q) v(qn)
 .endc
 
 .end

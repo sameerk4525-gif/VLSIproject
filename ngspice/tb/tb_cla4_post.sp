@@ -38,5 +38,7 @@ tran 2p 2.5920e-08
 meas tran ilg avg i(Vlg) from=1.9200e-09 to=2.5920e-08
 meas tran iff avg i(Vff) from=1.9200e-09 to=2.5920e-08
 wrdata out/cla4_post_q.txt v(qs0) v(qs1) v(qs2) v(qs3) v(qc4)
+* auto plot window when run interactively (ignored in -b)
+plot v(qs0) v(qs1) v(qs2) v(qs3) v(qc4)
 .endc
 .end

@@ -27,3 +27,5 @@ ngspice_OLD_nandcells_backup_20261204/
 # ngspice run outputs
 ngspice/out/
 ngspice/**/*.op
+# stray wrdata outputs written next to netlist decks (generated, not source)
+ngspice/*_q.txt

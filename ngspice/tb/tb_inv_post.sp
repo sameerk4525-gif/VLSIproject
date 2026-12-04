@@ -18,6 +18,8 @@ X2  out  load vdd 0 inv
   meas dc voh find v(out) at=1.79
   meas dc vol find v(out) at=0
   wrdata out/inv_post_vtc.txt v(a) v(out)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(out)
 
   if vm > 0.6 & vm < 1.2
     echo "PASS VM"
@@ -39,6 +41,8 @@ X2  out  load vdd 0 inv
   let tp = (tphl + tplh) / 2
   print tp
   wrdata out/inv_post_tran.txt v(a) v(out)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(out)
 
   if tphl > 0 & tphl < 100e-12 & tplh > 0 & tplh < 100e-12
     echo "PASS delay"

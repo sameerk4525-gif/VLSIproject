@@ -35,6 +35,8 @@ Xlqn qn qnl vdd 0 inv
     echo "FAIL q"
   end
   wrdata out/dff_tran.txt v(clk) v(d) v(q) v(qn)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(clk) v(d) v(q) v(qn)
 
   * setup sweep: d rises closer and closer to the 3n edge
   echo "off dclk tcq qend" > out/dff_setup.txt

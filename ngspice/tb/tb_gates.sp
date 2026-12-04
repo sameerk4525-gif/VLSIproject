@@ -51,6 +51,8 @@ Xlg g gl vdd 0 inv
   meas tran tphl_g trig v(an) val=0.9 rise=1 td=1n targ v(g) val=0.9 fall=1 td=1n
   meas tran tplh_g trig v(bn) val=0.9 fall=1 td=1n targ v(g) val=0.9 rise=1 td=1n
   wrdata out/gates_tran.txt v(a) v(b) v(p) v(g)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(b) v(p) v(g)
 .endc
 
 .end

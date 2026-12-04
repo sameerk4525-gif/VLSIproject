@@ -49,6 +49,8 @@ Xl  s sl vdd 0 inv
   let tphl = vecmax(hl)
   print tplh tphl
   wrdata out/tgxor_post_tran.txt v(a) v(b) v(s)
+  * auto plot window when run interactively (ignored in -b)
+  plot v(a) v(b) v(s)
 .endc
 
 .end

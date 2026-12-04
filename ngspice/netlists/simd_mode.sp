@@ -360,5 +360,7 @@ tran 2p 8.1327e-08
 meas tran ilg avg i(Vlg) from=2.7568e-09 to=8.1327e-08
 meas tran iff avg i(Vff) from=2.7568e-09 to=8.1327e-08
 wrdata simd_mode_q.txt v(qs0) v(qs1) v(qs2) v(qs3) v(qs4) v(qs5) v(qs6) v(qs7) v(qcout) v(qk4)
+* pop a waveform window when run interactively (ignored in -b batch mode)
+plot v(qs0) v(qs1) v(qs2) v(qs3) v(qs4) v(qs5) v(qs6) v(qs7)
 .endc
 .end
