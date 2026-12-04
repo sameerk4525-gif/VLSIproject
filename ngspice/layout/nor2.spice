@@ -1,0 +1,28 @@
+* SPICE3 file created from nor2.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt nor2 a b out vdd gnd
+M1000 out a gnd gnd nfet w=10 l=2
++  ad=120 pd=44 as=140 ps=68
+M1001 a_8_31# a vdd vdd pfet w=40 l=2
++  ad=480 pd=104 as=240 ps=92
+M1002 gnd b out gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1003 out b a_8_31# vdd pfet w=40 l=2
++  ad=320 pd=96 as=0 ps=0
+C0 out a_8_31# 0.01fF
+C1 out b 0.26fF
+C2 out a 0.03fF
+C3 b gnd 0.19fF
+C4 out gnd 0.15fF
+C5 a gnd 0.19fF
+C6 b vdd 0.06fF
+C7 out vdd 0.12fF
+C8 vdd a 0.09fF
+C9 out 0 0.01fF
+C10 b 0 0.04fF
+C11 a 0 0.04fF
+C12 gnd 0 0.00fF
+C13 vdd 0 2.98fF
+.ends

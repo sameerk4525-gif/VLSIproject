@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Thu Dec  3 18:59:15 2026
+# Process ID         : 275739
+# Current directory  : /home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/scripts/vlsi/vlsi.runs/synth_1
+# Command line       : vivado -log top_cla4.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top_cla4.tcl
+# Log file           : /home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/scripts/vlsi/vlsi.runs/synth_1/top_cla4.vds
+# Journal file       : /home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/scripts/vlsi/vlsi.runs/synth_1/vivado.jou
+# Running On         : sameer-khan-LOQ-15IRX9
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 800.437 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16454 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 20749 MB
+# Available Virtual  : 10744 MB
+#-----------------------------------------------------------
+source top_cla4.tcl -notrace

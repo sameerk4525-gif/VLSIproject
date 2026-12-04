@@ -1,0 +1,64 @@
+* SPICE3 file created from domino_c4g.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt domino_c4g G32 P32 G10 P10 c0 phi out vdd gnd
+M1000 vdd phi a_34_30# vdd pfet w=20 l=2
++  ad=710 pd=138 as=130 ps=56
+M1001 out a_34_30# gnd gnd nfet w=10 l=2
++  ad=60 pd=32 as=380 ps=128
+M1002 a_8_30# G32 a_34_30# gnd nfet w=20 l=2
++  ad=800 pd=284 as=280 ps=96
+M1003 a_8_30# G10 a_0_30# gnd nfet w=20 l=2
++  ad=0 pd=0 as=440 ps=148
+M1004 a_34_30# P32 a_0_30# gnd nfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 out a_34_30# vdd vdd pfet w=40 l=2
++  ad=240 pd=92 as=0 ps=0
+M1006 a_18_30# c0 a_8_30# gnd nfet w=40 l=2
++  ad=160 pd=88 as=0 ps=0
+M1007 a_0_30# P10 a_18_30# gnd nfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1008 a_8_30# phi gnd gnd nfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1009 gnd phi a_8_30# gnd nfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 a_34_30# out vdd vdd pfet w=5 l=4
++  ad=0 pd=0 as=0 ps=0
+C0 G10 c0 0.03fF
+C1 phi a_8_30# 0.01fF
+C2 a_34_30# out 0.07fF
+C3 gnd c0 0.14fF
+C4 gnd P10 0.23fF
+C5 P32 a_8_30# 0.00fF
+C6 c0 P10 0.08fF
+C7 a_34_30# a_8_30# 0.43fF
+C8 phi gnd 0.64fF
+C9 a_0_30# a_34_30# 0.40fF
+C10 P32 gnd 0.14fF
+C11 G32 gnd 0.23fF
+C12 phi vdd 0.06fF
+C13 a_34_30# gnd 0.28fF
+C14 a_0_30# a_8_30# 0.48fF
+C15 gnd out 0.20fF
+C16 phi G32 0.03fF
+C17 a_34_30# vdd 0.45fF
+C18 a_34_30# phi 0.08fF
+C19 gnd a_8_30# 0.97fF
+C20 G32 P32 0.03fF
+C21 vdd out 1.39fF
+C22 c0 a_8_30# 0.01fF
+C23 a_0_30# gnd 0.13fF
+C24 G10 gnd 0.23fF
+C25 a_34_30# P32 0.01fF
+C26 a_8_30# P10 0.00fF
+C27 P32 0 0.00fF
+C28 P10 0 0.00fF
+C29 c0 0 0.00fF
+C30 out 0 0.00fF
+C31 gnd 0 0.01fF
+C32 vdd 0 0.60fF
+C33 a_8_30# 0 0.00fF
+C34 a_0_30# 0 0.00fF
+C35 a_34_30# 0 0.00fF
+.ends

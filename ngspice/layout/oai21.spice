@@ -1,0 +1,40 @@
+* SPICE3 file created from oai21.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt oai21 a b1 b2 out vdd gnd
+M1000 out a vdd vdd pfet w=40 l=2
++  ad=480 pd=104 as=640 ps=192
+M1001 a_10_7# a gnd gnd nfet w=20 l=2
++  ad=400 pd=120 as=160 ps=56
+M1002 a_24_51# b1 out vdd pfet w=40 l=2
++  ad=480 pd=104 as=0 ps=0
+M1003 out b1 a_10_7# gnd nfet w=20 l=2
++  ad=240 pd=64 as=0 ps=0
+M1004 a_10_7# b2 out gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1005 vdd b2 a_24_51# vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 b2 a_10_7# 0.01fF
+C1 a_10_7# b1 0.01fF
+C2 vdd a 0.09fF
+C3 b2 gnd 0.09fF
+C4 gnd b1 0.09fF
+C5 out a_10_7# 0.10fF
+C6 vdd b2 0.09fF
+C7 a_24_51# vdd 0.06fF
+C8 vdd b1 0.09fF
+C9 out gnd 0.08fF
+C10 b2 out 0.05fF
+C11 a_24_51# out 0.05fF
+C12 out b1 0.19fF
+C13 vdd out 0.10fF
+C14 a_10_7# gnd 0.32fF
+C15 a gnd 0.09fF
+C16 out 0 0.06fF
+C17 b2 0 0.11fF
+C18 b1 0 0.11fF
+C19 a 0 0.11fF
+C20 gnd 0 0.00fF
+C21 a_10_7# 0 0.14fF
+.ends

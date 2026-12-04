@@ -1,0 +1,40 @@
+* SPICE3 file created from tgxor.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt tgxor a an out b bn vdd gnd
+M1000 out a bn gnd nfet w=20 l=2
++  ad=320 pd=112 as=160 ps=56
+M1001 out a b vdd pfet w=40 l=2
++  ad=640 pd=192 as=320 ps=96
+M1002 b an out gnd nfet w=20 l=2
++  ad=160 pd=56 as=0 ps=0
+M1003 bn an out vdd pfet w=40 l=2
++  ad=320 pd=96 as=0 ps=0
+C0 vdd bn 0.34fF
+C1 out an 0.05fF
+C2 an gnd 0.09fF
+C3 b a 0.15fF
+C4 out bn 0.20fF
+C5 vdd out 0.24fF
+C6 gnd bn 0.21fF
+C7 b an 0.13fF
+C8 out gnd 0.20fF
+C9 b bn 0.16fF
+C10 a bn 0.01fF
+C11 vdd b 0.12fF
+C12 vdd a 0.09fF
+C13 out b 0.30fF
+C14 an bn 0.01fF
+C15 out a 0.05fF
+C16 vdd an 0.09fF
+C17 b gnd 0.10fF
+C18 a gnd 0.09fF
+C19 bn 0 0.29fF
+C20 out 0 0.12fF
+C21 b 0 0.31fF
+C22 an 0 0.14fF
+C23 a 0 0.14fF
+C24 gnd 0 0.08fF
+C25 vdd 0 0.06fF
+.ends

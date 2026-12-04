@@ -1,0 +1,95 @@
+* SPICE3 file created from carry_gate.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt carry_gate c4 c4n m mb ci cin gnd vdd
+M1000 cin y gnd gnd nfet w=20 l=2
++  ad=120 pd=52 as=720 ps=300
+M1001 ci x vdd vdd pfet w=40 l=2
++  ad=480 pd=184 as=1920 ps=736
+M1002 x c4 vdd vdd pfet w=40 l=2
++  ad=480 pd=184 as=0 ps=0
+M1003 n1 mb gnd gnd nfet w=40 l=2
++  ad=480 pd=184 as=0 ps=0
+M1004 y c4n gnd gnd nfet w=20 l=2
++  ad=240 pd=104 as=0 ps=0
+M1005 cin y vdd vdd pfet w=40 l=2
++  ad=480 pd=184 as=0 ps=0
+M1006 n2 m vdd vdd pfet w=40 l=2
++  ad=960 pd=368 as=0 ps=0
+M1007 ci x gnd gnd nfet w=20 l=2
++  ad=120 pd=52 as=0 ps=0
+M1008 y c4n n2 vdd pfet w=40 l=2
++  ad=480 pd=184 as=0 ps=0
+M1009 ci x vdd vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1010 cin y vdd vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1011 y m gnd gnd nfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 x c4 n1 gnd nfet w=40 l=2
++  ad=240 pd=92 as=0 ps=0
+M1013 n2 m vdd vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1014 x mb vdd vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+M1015 y c4n n2 vdd pfet w=40 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 cin n2 0.47fF
+C1 mb vdd 0.34fF
+C2 mb c4n 0.11fF
+C3 m n2 0.00fF
+C4 cin ci 0.57fF
+C5 cin y 0.25fF
+C6 cin vdd 1.47fF
+C7 cin c4n 0.07fF
+C8 x ci 0.16fF
+C9 m ci 0.07fF
+C10 gnd ci 0.48fF
+C11 x vdd 1.75fF
+C12 m y 0.44fF
+C13 x c4n 0.26fF
+C14 m vdd 0.36fF
+C15 m c4n 0.02fF
+C16 gnd y 1.75fF
+C17 gnd vdd 0.38fF
+C18 gnd c4n 0.58fF
+C19 vdd c4 0.47fF
+C20 c4 c4n 0.40fF
+C21 mb n1 0.01fF
+C22 mb m 0.17fF
+C23 mb gnd 0.42fF
+C24 mb c4 0.00fF
+C25 ci n2 0.28fF
+C26 cin m 0.07fF
+C27 y n2 0.73fF
+C28 vdd n2 1.98fF
+C29 cin gnd 0.48fF
+C30 n2 c4n 0.00fF
+C31 x n1 0.33fF
+C32 x m 0.08fF
+C33 m n1 0.02fF
+C34 x gnd 0.78fF
+C35 gnd n1 0.94fF
+C36 gnd m 0.92fF
+C37 x c4 0.17fF
+C38 y ci 0.14fF
+C39 vdd ci 1.53fF
+C40 m c4 0.00fF
+C41 ci c4n 0.07fF
+C42 gnd c4 0.34fF
+C43 vdd y 0.86fF
+C44 y c4n 0.14fF
+C45 vdd c4n 0.78fF
+C46 cin 0 0.00fF
+C47 ci 0 0.00fF
+C48 c4n 0 0.03fF
+C49 m 0 0.03fF
+C50 c4 0 0.03fF
+C51 mb 0 0.03fF
+C52 gnd 0 0.91fF
+C53 vdd 0 0.91fF
+C54 n1 0 0.00fF
+C55 y 0 0.00fF
+C56 x 0 0.00fF
+.ends

@@ -2,7 +2,8 @@
 # Capture genuine MAGIC window screenshots of cells/layouts via a background
 # magic X11 window + xwd, then decode to cropped PNG.  Usage: capture.sh cell png
 set -e
-SP=/tmp/claude-1000/-home-sameer-khan/4596d8d1-47eb-43f2-a9d4-2ddc9485cb36/scratchpad
+SP="${CAP_TMP:-/tmp/magic_cap}"
+mkdir -p "$SP"
 VENV=~/Desktop/VLSI/CourseProject/.venv/bin/python
 cell="$1"; outpng="$2"
 printf 'load %s\nview\n' "$cell" > "$SP/live.tcl"

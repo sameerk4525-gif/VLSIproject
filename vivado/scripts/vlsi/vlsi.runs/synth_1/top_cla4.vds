@@ -1,0 +1,48 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Thu Dec  3 18:59:15 2026
+# Process ID         : 275739
+# Current directory  : /home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/scripts/vlsi/vlsi.runs/synth_1
+# Command line       : vivado -log top_cla4.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source top_cla4.tcl
+# Log file           : /home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/scripts/vlsi/vlsi.runs/synth_1/top_cla4.vds
+# Journal file       : /home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/scripts/vlsi/vlsi.runs/synth_1/vivado.jou
+# Running On         : sameer-khan-LOQ-15IRX9
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.5 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 800.437 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16454 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 20749 MB
+# Available Virtual  : 10744 MB
+#-----------------------------------------------------------
+source top_cla4.tcl -notrace
+Command: synth_design -top top_cla4 -part xc7s50csga324-1
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xc7s50'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7s50'
+INFO: [Device 21-403] Loading part xc7s50csga324-1
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 275788
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2072.691 ; gain = 438.742 ; free physical = 296 ; free virtual = 9030
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'top_cla4' [/home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/board_top/top_cla4.v:4]
+ERROR: [Synth 8-439] module 'sq_div' not found [/home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/board_top/top_cla4.v:20]
+	Parameter N bound to: 50 - type: integer 
+ERROR: [Synth 8-6156] failed synthesizing module 'top_cla4' [/home/sameer-khan/Desktop/VLSI/VLSIproject/vivado/board_top/top_cla4.v:4]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2146.629 ; gain = 512.680 ; free physical = 367 ; free virtual = 9102
+---------------------------------------------------------------------------------
+RTL Elaboration failed
+INFO: [Common 17-83] Releasing license: Synthesis
+7 Infos, 0 Warnings, 0 Critical Warnings and 3 Errors encountered.
+synth_design failed
+ERROR: [Common 17-69] Command failed: Synthesis failed - please see the console or run log file for details
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 18:59:23 2026...

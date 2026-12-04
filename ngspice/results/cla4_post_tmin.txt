@@ -1,0 +1,1 @@
+Tmin=958.1ps (bisection 930-980, 5ps), 24 vectors pass, P_logic=2265.2uW P_total=11773.4uW; schematic 797ps

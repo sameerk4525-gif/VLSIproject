@@ -1,0 +1,50 @@
+functional @1500ps: baseline 28 vectors, 1 errors; simd 56 vectors (alternating mode), 6 errors
+  error (2, (255, 0, 0, 0), (np.int64(31), 0, 0), (255, 0, 0))
+  error (0, (255, 0, 0, 0), (np.int64(31), 0, 0), (255, 0, 0))
+  error (2, (255, 0, 1, 0), (np.int64(0), 0, 1), (0, 1, 1))
+  error (4, (255, 0, 0, 0), (np.int64(31), 0, 0), (255, 0, 0))
+  error (14, (127, 1, 0, 0), (np.int64(0), 0, 1), (128, 0, 1))
+  error (34, (0, 190, 1, 0), (np.int64(159), 0, 0), (191, 0, 0))
+  error (38, (205, 50, 0, 0), (np.int64(31), 0, 0), (255, 0, 0))
+transistors: baseline 1122, simd 1164
+
+registered Tmin (bisection, 5 ps)
+  base mode0: Tmin = 1537.5 ps, fmax = 0.650 GHz
+  simd mode0: Tmin = 1685.2 ps, fmax = 0.593 GHz
+  simd mode1: Tmin = 1203.5 ps, fmax = 0.831 GHz
+simd mixed-mode check at Tc=1770.0 ps: 0 errors
+
+worst-case delays at T = 1770.0 ps, A=0xFF B=0x00 (ps, 50% to 50%)
+case        Cin0up->cout  phi->cout  Cin0dn->S7  phi->S7  phi->S3  phi->k4  phi->k4n  gate c  gate cn
+base mode0       1212.3      443.9      1217.2    542.5    270.9    249.1     271.4       -        -
+simd mode0       1311.9      548.1      1286.4    613.0    278.0    222.9     177.0   135.4    162.7
+simd mode1            -          -       894.5    221.9    277.7    220.3     168.0       -        -
+mode1 Cin0=1 cycle: max v(gated c) = 0.009 V, max v(cout) = 0.028 V, phi->S7 = 222.5, phi->cout_lo = 220.3
+
+delay penalty, simd mode0 vs baseline
+  Cin0->S7   : baseline 1217.2  simd0 1286.4  delta 69.2 ps (+5.7 %)
+  Cin0->cout : baseline 1212.3  simd0 1311.9  delta 99.7 ps (+8.2 %)
+  Cin0->worst: baseline 1217.2  simd0 1311.9  delta 94.7 ps (+7.8 %)
+  Cin0-> worst of cout_lo/S3, simd mode1: 984.0
+  phi->S7   : baseline 542.5  simd0 613.0  delta 70.5 ps (+13.0 %)
+  phi->cout : baseline 443.9  simd0 548.1  delta 104.3 ps (+23.5 %)
+  phi->worst: baseline 542.5  simd0 613.0  delta 70.5 ps (+13.0 %)
+  phi-> worst of cout_lo/S3, simd mode1: 277.7
+
+average power over 10 cycles at own fmax, identical A/B/Cin sequence
+case        T_ps   P_logic_uW  P_ff_clk_uW  P_total_uW  E/cycle_pJ  errors
+base mode0   1538      3708.2       9308.3     13016.5      20.013  0
+simd mode0   1685      3628.0       8570.0     12198.0      20.556  0
+simd mode1   1204      4517.2      11913.5     16430.7      19.775  0
+  power penalty mode0: total -6.29 %, logic -2.17 %; mode1 vs baseline: total +26.23 %, logic +21.82 %
+
+average power over 10 cycles at common T = 1537.5 ps (baseline fmax), identical A/B/Cin sequence
+case        T_ps   P_logic_uW  P_ff_clk_uW  P_total_uW  E/cycle_pJ  errors
+base mode0   1538      3708.2       9308.3     13016.5      20.013  0
+simd mode0   1538      3959.0       9384.2     13343.3      20.515  2
+simd mode1   1538      3623.0       9317.6     12940.6      19.896  0
+  power penalty mode0: total +2.51 %, logic +6.76 %; mode1 vs baseline: total -0.58 %, logic -2.30 %
+
+EDP = P_avg(total, own fmax) x tpd^2  (J.s)
+  tpd from phi: base0 tpd=542.5ps EDP=3.831e-21 (+0.0 %)  simd0 tpd=613.0ps EDP=4.584e-21 (+19.7 %)  simd1 tpd=277.7ps EDP=1.267e-21 (-66.9 %)
+  tpd from Cin0: base0 tpd=1217.2ps EDP=1.929e-20 (+0.0 %)  simd0 tpd=1311.9ps EDP=2.099e-20 (+8.9 %)  simd1 tpd=984.0ps EDP=1.591e-20 (-17.5 %)

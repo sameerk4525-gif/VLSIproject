@@ -1,0 +1,12 @@
+vector a=1111 b=0000 c0 toggling, 50%-50%, T=2ns (unconstrained) / at Tmin
+                         schematic        post-layout
+phi->c4 (c0 rise)        160.1 / 156.0    179.9 / 176.5
+phi->s3 (c0 fall)        221.6 / 211.4    260.3 / 249.4  <- tpd,max
+phi->s2 (c0 fall)        189.6 / 183.6    228.2 / 222.1
+phi->s1 (c0 fall)        178.8 / 174.4    211.4 / 206.4
+c0->s0 (static)          159.4 / 109.5    191.1 / 142.1  (c0 rise / fall)
+clk->c0 (dffx tcq)       145 / 222        173 / 267
+dff tsu / th             122.5 / -5.7     140.5 / +0.9
+fmax spec 1/(tpd+tsu+th)     2.95 GHz         2.49 GHz
+domino half-cycle 1/(2(tpd+tsu+th))  1.48 GHz         1.245 GHz
+measured Tmin (24 vectors)   797 ps 1.255 GHz   958 ps 1.044 GHz

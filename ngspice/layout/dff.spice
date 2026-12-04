@@ -1,0 +1,90 @@
+* SPICE3 file created from dff.ext - technology: scmos
+
+.option scale=0.09u
+
+.subckt dff d clk q qn vdd gnd
+M1000 a_142_8# clk a_84_5# gnd nfet w=10 l=2
++  ad=120 pd=64 as=120 ps=64
+M1001 a_8_8# clk gnd gnd nfet w=10 l=2
++  ad=60 pd=32 as=300 ps=160
+M1002 a_60_8# a_8_8# a_34_8# vdd pfet w=20 l=2
++  ad=240 pd=104 as=240 ps=104
+M1003 gnd a_84_5# a_60_8# gnd nfet w=10 l=2
++  ad=0 pd=0 as=120 ps=64
+M1004 qn a_8_8# a_142_8# gnd nfet w=10 l=2
++  ad=120 pd=64 as=0 ps=0
+M1005 a_84_5# a_34_8# gnd gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1006 q a_142_8# gnd gnd nfet w=10 l=2
++  ad=60 pd=32 as=0 ps=0
+M1007 a_142_8# a_8_8# a_84_5# vdd pfet w=20 l=2
++  ad=240 pd=104 as=240 ps=104
+M1008 a_8_8# clk vdd vdd pfet w=20 l=2
++  ad=120 pd=52 as=600 ps=260
+M1009 a_34_8# a_8_8# d gnd nfet w=10 l=2
++  ad=120 pd=64 as=60 ps=32
+M1010 vdd q qn vdd pfet w=20 l=2
++  ad=0 pd=0 as=240 ps=104
+M1011 a_60_8# clk a_34_8# gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+M1012 a_84_5# a_34_8# vdd vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1013 a_34_8# clk d vdd pfet w=20 l=2
++  ad=0 pd=0 as=120 ps=52
+M1014 q a_142_8# vdd vdd pfet w=20 l=2
++  ad=120 pd=52 as=0 ps=0
+M1015 vdd a_84_5# a_60_8# vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1016 qn clk a_142_8# vdd pfet w=20 l=2
++  ad=0 pd=0 as=0 ps=0
+M1017 gnd q qn gnd nfet w=10 l=2
++  ad=0 pd=0 as=0 ps=0
+C0 a_34_8# clk 0.85fF
+C1 d clk 0.88fF
+C2 a_8_8# vdd 0.72fF
+C3 a_8_8# a_34_8# 1.35fF
+C4 a_8_8# d 0.19fF
+C5 gnd a_34_8# 0.27fF
+C6 d gnd 0.09fF
+C7 a_8_8# clk 1.95fF
+C8 a_84_5# a_142_8# 0.71fF
+C9 gnd clk 1.04fF
+C10 qn a_142_8# 0.88fF
+C11 a_8_8# gnd 0.64fF
+C12 vdd a_84_5# 0.45fF
+C13 a_84_5# a_34_8# 0.05fF
+C14 a_142_8# q 0.05fF
+C15 vdd qn 0.33fF
+C16 a_84_5# clk 0.40fF
+C17 vdd q 0.34fF
+C18 qn clk 0.54fF
+C19 a_8_8# a_84_5# 0.57fF
+C20 vdd a_142_8# 0.29fF
+C21 a_84_5# gnd 0.36fF
+C22 vdd a_60_8# 0.33fF
+C23 a_8_8# qn 0.81fF
+C24 a_60_8# a_34_8# 0.88fF
+C25 qn gnd 0.24fF
+C26 a_142_8# clk 0.74fF
+C27 a_60_8# clk 0.83fF
+C28 vdd a_34_8# 0.29fF
+C29 vdd d 0.10fF
+C30 gnd q 0.26fF
+C31 a_8_8# a_142_8# 1.01fF
+C32 d a_34_8# 0.71fF
+C33 a_8_8# a_60_8# 1.05fF
+C34 gnd a_142_8# 0.27fF
+C35 vdd clk 1.11fF
+C36 a_60_8# gnd 0.24fF
+C37 qn 0 0.13fF
+C38 d 0 0.11fF
+C39 q 0 0.82fF
+C40 clk 0 0.69fF
+C41 gnd 0 0.00fF
+C42 vdd 0 0.58fF
+C43 a_60_8# 0 0.25fF
+C44 a_142_8# 0 1.29fF
+C45 a_34_8# 0 0.47fF
+C46 a_84_5# 0 0.10fF
+C47 a_8_8# 0 0.65fF
+.ends

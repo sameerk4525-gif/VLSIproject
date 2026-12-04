@@ -1,0 +1,43 @@
+functional @1500ps: baseline 28 vectors, 0 errors; simd 56 vectors (alternating mode), 0 errors
+transistors: baseline 1066, simd 1104
+
+registered Tmin (bisection, 5 ps)
+  base mode0: Tmin = 1251.9 ps, fmax = 0.799 GHz
+  simd mode0: Tmin = 1378.4 ps, fmax = 0.725 GHz
+  simd mode1: Tmin = 895.9 ps, fmax = 1.116 GHz
+simd mixed-mode check at Tc=1450.0 ps: 0 errors
+
+worst-case delays at T = 1450.0 ps, A=0xFF B=0x00 (ps, 50% to 50%)
+case        Cin0up->cout  phi->cout  Cin0dn->S7  phi->S7  phi->S3  phi->k4  phi->k4n  gate c  gate cn
+base mode0       1012.3      369.2      1005.3    440.6    219.9    210.5     219.8       -        -
+simd mode0       1086.0      443.4      1069.4    504.9    217.2    179.8     153.3   111.4    134.4
+simd mode1            -          -       749.4    185.7    217.1    177.0     144.1       -        -
+mode1 Cin0=1 cycle: max v(gated c) = 0.007 V, max v(cout) = 0.029 V, phi->S7 = 186.0, phi->cout_lo = 177.0
+
+delay penalty, simd mode0 vs baseline
+  Cin0->S7   : baseline 1005.3  simd0 1069.4  delta 64.1 ps (+6.4 %)
+  Cin0->cout : baseline 1012.3  simd0 1086.0  delta 73.7 ps (+7.3 %)
+  Cin0->worst: baseline 1012.3  simd0 1086.0  delta 73.7 ps (+7.3 %)
+  Cin0-> worst of cout_lo/S3, simd mode1: 819.5
+  phi->S7   : baseline 440.6  simd0 504.9  delta 64.3 ps (+14.6 %)
+  phi->cout : baseline 369.2  simd0 443.4  delta 74.1 ps (+20.1 %)
+  phi->worst: baseline 440.6  simd0 504.9  delta 64.3 ps (+14.6 %)
+  phi-> worst of cout_lo/S3, simd mode1: 217.1
+
+average power over 10 cycles at own fmax, identical A/B/Cin sequence
+case        T_ps   P_logic_uW  P_ff_clk_uW  P_total_uW  E/cycle_pJ  errors
+base mode0   1252      3543.5       9150.9     12694.4      15.891  0
+simd mode0   1378      3449.0       8372.6     11821.7      16.295  0
+simd mode1    896      4650.3      12865.1     17515.4      15.692  0
+  power penalty mode0: total -6.87 %, logic -2.67 %; mode1 vs baseline: total +37.98 %, logic +31.24 %
+
+average power over 10 cycles at common T = 1251.9 ps (baseline fmax), identical A/B/Cin sequence
+case        T_ps   P_logic_uW  P_ff_clk_uW  P_total_uW  E/cycle_pJ  errors
+base mode0   1252      3543.5       9150.9     12694.4      15.891  0
+simd mode0   1252      3784.1       9227.6     13011.7      16.289  2
+simd mode1   1252      3462.8       9181.0     12643.8      15.828  0
+  power penalty mode0: total +2.50 %, logic +6.79 %; mode1 vs baseline: total -0.40 %, logic -2.28 %
+
+EDP = P_avg(total, own fmax) x tpd^2  (J.s)
+  tpd from phi: base0 tpd=440.6ps EDP=2.465e-21 (+0.0 %)  simd0 tpd=504.9ps EDP=3.014e-21 (+22.3 %)  simd1 tpd=217.1ps EDP=8.253e-22 (-66.5 %)
+  tpd from Cin0: base0 tpd=1012.3ps EDP=1.301e-20 (+0.0 %)  simd0 tpd=1086.0ps EDP=1.394e-20 (+7.2 %)  simd1 tpd=819.5ps EDP=1.176e-20 (-9.6 %)

@@ -1,0 +1,2 @@
+p_style carry_style sum_style Tmin_ps fmax_GHz P_logic_uW P_total_uW E_per_op_fJ transistors
+static domino_2lvl tg 797 1.255 2250.0 11724.5 9340.7 550

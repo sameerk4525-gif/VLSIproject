@@ -2,7 +2,7 @@ Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanc
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.2 (lin64) Build 6299465 Fri Nov 14 12:34:56 MST 2025
 | Date         : Thu Nov 12 00:48:46 2026
-| Host         : meera-yogaslim running 64-bit Ubuntu 26.04 LTS
+| Host         : sameer-khan running 64-bit Ubuntu 26.04 LTS
 | Command      : report_utilization -file vivado/out/simd_adder8_reg/impl_util.rpt
 | Design       : simd_adder8_reg
 | Device       : xc7s50csga324-1

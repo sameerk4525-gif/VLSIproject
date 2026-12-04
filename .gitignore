@@ -18,3 +18,12 @@ report/*.out
 report/*.synctex.gz
 # magic backups
 *.mag.bak
+
+# local backups (contain superseded / original-identity files — never publish)
+report/figs/.spice_orig_backup/
+magic/backup_20261204/
+magic/backup_pre_userlayouts_20261204/
+ngspice_OLD_nandcells_backup_20261204/
+# ngspice run outputs
+ngspice/out/
+ngspice/**/*.op
